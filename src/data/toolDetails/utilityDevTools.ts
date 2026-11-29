@@ -60,14 +60,14 @@ export const utilityDevTools: ToolRegistryItem[] = [
     ],
     relatedToolSlugs: ['url-encoder', 'hash-generator', 'jwt-decoder'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Base64 Encode & Decode',
+      howToUseHeading: 'How to use this tool',
       howToUseSteps: [
         'Choose Encode to Base64 or Decode Base64 using the two mode buttons at the top left.',
         'When encoding, check URL-safe (- and _, no padding) if you need hyphen and underscore characters without trailing equals signs for URLs or tokens.',
         'Paste your plain text or Base64 string into the left input box to compute the converted output live on the right.',
         'Click Copy to save the converted result, Swap Input & Output to flip direction and test round-tripping, or Clear to reset.',
       ],
-      checksOrShowsHeading: 'What the Base64 Encode & Decode does',
+      checksOrShowsHeading: 'What this tool does',
       checksOrShowsIntro:
         'The converter encodes and decodes data strictly inside your browser tab without transmitting strings to any external server:',
       checksOrShowsPoints: [

@@ -167,6 +167,30 @@ const BLOG_FEATURED_IMAGE_MAP: Record<string, { image: string; alt: string }> = 
   '/how-to-create-perfect-meta-titles-a-step-by-step-guide-for-seo/': {
     image: '/images/featured-meta-titles-guide.svg',
     alt: 'How to Create Perfect Meta Titles for SEO - SERP Width & CTR Blueprint'
+  },
+  '/best-web-hosting-in-bangladesh/': {
+    image: '/images/featured-web-hosting-bangladesh.svg',
+    alt: 'Best Web Hosting in Bangladesh (November 2026 Comparison) - BDIX, NVMe, and Cloud Providers'
+  },
+  '/best-ecommerce-websites-in-bangladesh/': {
+    image: '/images/featured-ecommerce-websites-bangladesh.svg',
+    alt: 'Best Ecommerce Websites in Bangladesh - Marketplaces, Groceries, Tech, Books & Brand Stores'
+  },
+  '/best-isp-in-bangladesh/': {
+    image: '/images/featured-isp-bangladesh.svg',
+    alt: 'Best ISP in Bangladesh - Fiber Broadband Plans, BDIX Routing & Coverage Comparison'
+  },
+  '/best-business-ideas-in-bangladesh/': {
+    image: '/images/featured-business-ideas-bangladesh.svg',
+    alt: 'Best Business Ideas in Bangladesh - 18 Practical Models, Capital Tiers & Registration Basics'
+  },
+  '/best-digital-marketing-courses-in-bangladesh/': {
+    image: '/images/featured-digital-marketing-courses-bangladesh.svg',
+    alt: 'Best Digital Marketing Courses in Bangladesh - Classroom, Live Bangla Cohorts & Free Certifications'
+  },
+  '/best-accounting-software-in-bangladesh/': {
+    image: '/images/featured-accounting-software-bangladesh.svg',
+    alt: 'Best Accounting Software in Bangladesh - Mobile Khata Apps, Desktop Ledgers & Cloud Suites'
   }
 };
 

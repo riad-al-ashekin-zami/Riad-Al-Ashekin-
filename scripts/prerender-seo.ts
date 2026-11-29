@@ -391,10 +391,14 @@ let generatedCount = 0;
 const processedSlugs = new Set<string>();
 
 // 1. Generate for /sitemap/
+const sitemapXmlPath = path.resolve(process.cwd(), 'public/sitemap.xml');
+const sitemapUrlCount = fs.existsSync(sitemapXmlPath)
+  ? (fs.readFileSync(sitemapXmlPath, 'utf8').match(/<loc>/g) || []).length
+  : 0;
 const sitemapHtml = generateHtmlForPage(
   '/sitemap/',
   'HTML & XML Sitemap Indexation Directory | Riad Al Ashekin',
-  'Explore the complete sitemap and indexation catalog of 165 published URLs, tactical guides, SEO utilities, and advisory services for riadalashekin.com.',
+  `Explore the complete sitemap and indexation catalog of ${sitemapUrlCount} published URLs, tactical guides, SEO utilities, and advisory services for riadalashekin.com.`,
   `${DOMAIN}/sitemap/`
 );
 const sitemapDir = path.join(distDir, 'sitemap');
@@ -435,4 +439,14 @@ for (const rawPage of allPages) {
   generatedCount++;
 }
 
-console.log(`Successfully pre-rendered SEO static HTML snapshots for ${generatedCount} URLs in dist/`);
+// 3. Generate dist/404.html for real HTTP 404 responses on missing routes
+const notFoundShell = `<div class="min-h-screen bg-brand-50 text-brand-950 flex flex-col font-sans">${PRERENDER_HEADER}<main class="flex-1 flex items-center justify-center px-4 pt-28 pb-16"><div class="max-w-lg w-full bg-white rounded-3xl border border-brand-200 p-8 sm:p-10 text-center shadow-sm space-y-5"><div class="text-xs font-mono font-bold uppercase tracking-widest text-accent-700">Error 404</div><h1 class="text-3xl sm:text-4xl font-extrabold text-brand-950 tracking-tight">404 Page Not Found</h1><p class="text-sm text-brand-700 leading-relaxed">The page you requested does not exist or has been removed.</p><div class="flex flex-wrap items-center justify-center gap-3 pt-2"><a href="/" class="px-5 py-2.5 rounded-xl bg-accent-600 text-white text-xs font-bold no-underline">Go to Homepage</a><a href="/seo-tools/" class="px-5 py-2.5 rounded-xl bg-brand-50 border border-brand-200 text-brand-900 text-xs font-bold no-underline">Browse All Tools</a></div></div></main></div>`;
+let notFoundHtml = baseTemplate
+  .replace('<div id="root"></div>', `<div id="root">${notFoundShell}</div>`)
+  .replace(/<title>.*?<\/title>/i, '<title>404 Page Not Found | Riad Al Ashekin</title>')
+  .replace(/<meta\s+name="description"\s+content=".*?"\s*\/?>/i, '<meta name="description" content="The requested page could not be found." />')
+  .replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>\s*/i, '')
+  .replace('</head>', '  <meta name="robots" content="noindex" />\n</head>');
+fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
+
+console.log(`Successfully pre-rendered SEO static HTML snapshots for ${generatedCount} URLs + 404.html in dist/`);

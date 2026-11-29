@@ -1081,20 +1081,20 @@ export const ALL_SEO_TOOLS_DATA: SeoToolItem[] = [
     badge: 'Calculator'
   },
   {
-    id: 'emi-calculator',
-    title: 'Loan EMI Calculator',
-    description: 'Compute monthly loan EMI, total interest, total payment, and a full month-by-month amortization schedule.',
-    slug: '/emi-calculator/',
+    id: 'number-to-words',
+    title: 'Number to Words Converter',
+    description: 'Convert integers, negative numbers, decimals up to 2 places, and large numbers into English words online.',
+    slug: '/number-to-words/',
     category: 'utility',
-    badge: 'Finance Math'
+    badge: 'Number Utility'
   },
   {
-    id: 'compound-interest-calculator',
-    title: 'Compound Interest Calculator',
-    description: 'Project future value, cumulative interest, and year-by-year growth with custom compounding and monthly additions.',
-    slug: '/compound-interest-calculator/',
+    id: 'roman-numeral-converter',
+    title: 'Roman Numeral Converter',
+    description: 'Convert numbers between 1 and 3999 to Roman numerals and back with symbol breakdown and strict validation.',
+    slug: '/roman-numeral-converter/',
     category: 'utility',
-    badge: 'Finance Math'
+    badge: 'Number Utility'
   },
   {
     id: 'profit-margin-calculator',

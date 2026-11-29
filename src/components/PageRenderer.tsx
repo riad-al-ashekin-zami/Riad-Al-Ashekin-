@@ -34,6 +34,25 @@ export function PageRenderer({ page: propPage, slug, onNavigate }: Props) {
   const page = propPage || (slug ? getPageBySlug(slug) : null);
 
   useEffect(() => {
+    if (typeof document !== 'undefined') {
+      const existingRobots = document.querySelector('meta[name="robots"]');
+      if (!page) {
+        document.title = '404 Page Not Found | Riad Al Ashekin';
+        if (existingRobots) {
+          existingRobots.setAttribute('content', 'noindex');
+        } else {
+          const meta = document.createElement('meta');
+          meta.setAttribute('name', 'robots');
+          meta.setAttribute('content', 'noindex');
+          document.head.appendChild(meta);
+        }
+        return;
+      }
+      if (existingRobots && existingRobots.getAttribute('content') === 'noindex') {
+        existingRobots.remove();
+      }
+    }
+
     if (page) {
       const pageTitle = page.exactSeoTitle && page.title
         ? page.title
@@ -53,7 +72,43 @@ export function PageRenderer({ page: propPage, slug, onNavigate }: Props) {
   }, [page]);
 
   if (!page) {
-    return <ConsultingHomepage onNavigate={onNavigate} />;
+    return (
+      <div className="w-full min-h-[70vh] bg-brand-50 text-brand-950 flex items-center justify-center px-4 py-28">
+        <div className="max-w-lg w-full bg-white rounded-3xl border border-brand-200 p-8 sm:p-10 text-center shadow-sm space-y-5">
+          <div className="text-xs font-mono font-bold uppercase tracking-widest text-accent-700">
+            Error 404
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-brand-950 tracking-tight">
+            Page Not Found
+          </h1>
+          <p className="text-sm text-brand-700 leading-relaxed">
+            The page you requested does not exist or has been removed.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/');
+              }}
+              className="px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-xs font-bold no-underline transition-colors"
+            >
+              Go to Homepage
+            </a>
+            <a
+              href="/seo-tools/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/seo-tools/');
+              }}
+              className="px-5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-900 text-xs font-bold no-underline transition-colors"
+            >
+              Browse All Tools
+            </a>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (

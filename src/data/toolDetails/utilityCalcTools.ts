@@ -334,225 +334,223 @@ export const utilityCalcTools: ToolRegistryItem[] = [
     },
   },
 
-  // 29) Loan EMI Calculator (/emi-calculator/)
+  // 29) Number to Words Converter (/number-to-words/)
   {
-    id: 'emi-calculator',
-    name: 'Loan EMI Calculator',
-    slug: 'emi-calculator',
-    path: '/emi-calculator/',
-    canonicalUrl: 'https://riadalashekin.com/emi-calculator/',
+    id: 'number-to-words',
+    name: 'Number to Words Converter',
+    slug: 'number-to-words',
+    path: '/number-to-words/',
+    canonicalUrl: 'https://riadalashekin.com/number-to-words/',
     category: 'utility',
     schemaType: 'SoftwareApplication',
     softwareApplicationCategory: 'UtilitiesApplication',
-    badge: 'Finance Math',
+    badge: 'Number Utility',
     shortDescription:
-      'Compute monthly loan EMI, total interest, total payment, and a full month-by-month reducing-balance amortization table in your browser.',
-    seoTitle: 'Loan EMI Calculator - Monthly Payment & Interest Calculator | Riad Al Ashekin',
+      'Convert integers, negative numbers, decimals up to 2 places, and large numbers into English words with British "and" and letter-case options.',
+    seoTitle: 'Number to Words Converter - Write Numbers in English Words | Riad Al Ashekin',
     metaDescription:
-      'Calculate your monthly loan EMI, total interest and total payment online. Includes a full month-by-month amortization schedule.',
-    h1: 'Loan EMI Calculator - Monthly Payment & Interest Calculator',
+      'Convert numbers to English words online, for example 1250 to one thousand two hundred fifty. Supports decimals, negatives and large numbers.',
+    h1: 'Number to Words Converter - Write Numbers in English Words',
     intro:
-      'Work out your exact fixed monthly installment, lifetime interest cost, total repayment, and full month-by-month principal-vs-interest amortization schedule using standard reducing-balance math—currency-neutral and 100% client-side.',
+      'Spell out integers, negative values, decimals up to two decimal places, and large numbers up to sextillions in plain English words. Switch between lowercase, Title Case, and UPPERCASE, toggle British "and" phrasing, and copy the result in one click.',
     howToUse: [
-      'Enter the Loan Amount (P) in any currency.',
-      'Enter the Annual Interest Rate (%) and Loan Tenure in either Months or Years.',
-      'Review Monthly EMI, Total Interest, and Total Payment cards immediately below.',
-      'Scroll through the month-by-month amortization schedule to inspect principal, interest, and remaining balance each month, or click Copy Summary.',
+      'Type or paste any number (such as 1250, -42.05, or 1000000) into the number input box.',
+      'Choose lowercase, Title Case, or UPPERCASE for the spelled-out output.',
+      'Check Include "and" if you want British English phrasing such as one hundred and twenty.',
+      'Click Copy Words to copy the spelled-out text to your clipboard.',
     ],
     features: [
-      'Standard reducing-balance formula: EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1], with zero-rate fallback EMI = P / n',
-      'Currency-neutral calculations supporting Months or Years tenure selection',
-      'Month-by-month amortization table displaying payment, principal portion, interest portion, and ending balance',
-      'Clear error alert for non-positive principal/tenure or negative rates',
+      'Converts integers, negatives, decimals up to 2 decimal places, and large numbers up to 24 digits (sextillions)',
+      'Exact string-based parsing prevents floating-point rounding errors on large numbers',
+      'Toggle between American style and British "and" style plus lowercase, Title Case, and UPPERCASE',
+      'Clear validation messages for non-numeric characters, over-long decimals, or oversized numbers',
     ],
     technicalExplanation: {
-      heading: 'Reducing-Balance Amortization Schedule',
-      body: 'Each monthly payment applies interest only to the remaining unpaid principal balance from the prior month, steadily shifting more of your fixed EMI toward principal payoff.',
+      heading: 'String-Based Scale Grouping Without Float Precision Loss',
+      body: 'JavaScript numbers lose precision past 15 digits, so this converter parses digits directly as strings split into three-digit thousand, million, billion, and trillion groups before formatting words.',
     },
     faqs: [
       {
-        question: 'What does EMI mean?',
+        question: 'How do you write large numbers in English words?',
         answer:
-          'EMI stands for Equated Monthly Installment—a fixed monthly payment amount that pays off both loan principal and interest over a set number of months.',
+          'Large numbers are grouped into sets of three digits from right to left and named by scale: thousand, million, billion, trillion, quadrillion, quintillion, and sextillion. Each three-digit group is read on its own followed by its scale name.',
       },
       {
-        question: 'What formula does the Loan EMI Calculator use?',
+        question: 'How are decimals written in words by this converter?',
         answer:
-          'It uses the standard reducing-balance formula EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1], where P is loan amount, r is Annual Interest Rate / (12 × 100), and n is total months. When r is 0%, EMI equals P / n.',
+          'This tool supports up to two decimal places and reads the decimal point as "point" followed by each decimal digit individually. For example, 12.05 becomes "twelve point zero five" and 12.5 becomes "twelve point five".',
       },
       {
-        question: 'Does the EMI result include lender fees, taxes, or insurance?',
+        question: 'What is the difference between British "and" style and American style?',
         answer:
-          'No. The calculation models pure loan principal and nominal annual interest rate only. Origination fees, processing charges, taxes, or insurance premiums added by a lender are not included.',
+          'American style omits "and" between hundreds and tens or units (1250 is "one thousand two hundred fifty"). British style inserts "and" before the final tens or units in a group or at the end of a large number (1250 becomes "one thousand two hundred and fifty", and 1005 becomes "one thousand and five").',
       },
       {
-        question: 'Why does the interest portion drop every month in the table?',
+        question: 'How are negative numbers handled?',
         answer:
-          'Because monthly interest is computed on the remaining principal balance (Remaining Balance × r). As principal shrinks each month, less of the next EMI goes toward interest and more reduces the balance.',
+          'Any valid negative number starts with the word "minus" followed by the spelled-out value, such as -42 becoming "minus forty-two". Entering -0 outputs simply "zero".',
       },
     ],
-    relatedToolSlugs: ['compound-interest-calculator', 'percentage-calculator', 'break-even-calculator'],
+    relatedToolSlugs: ['roman-numeral-converter', 'case-converter', 'percentage-calculator'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Loan EMI Calculator',
+      howToUseHeading: 'How to use the Number to Words Converter',
       howToUseSteps: [
-        'Enter your Loan Amount without currency symbols into the first input box.',
-        'Type the Annual Interest Rate (%) and enter Loan Tenure while picking Months or Years from the unit selector.',
-        'Check the Monthly EMI, Total Interest, and Total Payment summary cards immediately below the inputs.',
-        'Scroll through the Amortization Schedule table to inspect monthly principal and interest splits, verify the Formula Box, or click Copy Summary.',
+        'Enter your number in the input field using digits, an optional leading minus sign, optional commas, and up to two decimal places (for example, 1250, -42.05, or 1000000).',
+        'Pick your preferred output capitalization using the lowercase, Title Case, or UPPERCASE buttons.',
+        'Toggle the Include "and" checkbox if you want British style phrasing such as "one hundred and twenty" instead of American style.',
+        'Read the live spelled-out result in the output box and click Copy Words to copy it, or click Clear to start over.',
       ],
-      checksOrShowsHeading: 'What the Loan EMI Calculator does',
+      checksOrShowsHeading: 'What the Number to Words Converter does',
       checksOrShowsIntro:
-        'This currency-neutral calculator models standard reducing-balance installment loans completely inside your browser:',
+        'Running entirely in your browser with string-based digit parsing rather than floating-point approximations, the converter handles numbers cleanly without sending anything to a server:',
       checksOrShowsPoints: [
-        'Uses EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1], where P is Loan Amount, r = Annual Rate / (12 × 100), and n = total monthly payments (falling back cleanly to EMI = P / n when rate is 0%).',
-        'Computes Total Payment = EMI × n and Total Interest = Total Payment - P across the full tenure.',
-        'Generates a scrollable month-by-month amortization schedule showing each Month, Payment, Principal Paid, Interest Paid, and Remaining Balance clamped down to 0.',
-        'Validates that Loan Amount and Tenure are positive and Interest Rate is non-negative before displaying results or Copy Summary.',
+        'Converts integers from zero up to 24 integer digits (sextillions) by splitting digits into three-digit scale chunks (thousand, million, billion, trillion, quadrillion, quintillion, sextillion) so large integers never lose precision.',
+        'Supports negative numbers by prefixing "minus" (while normalizing -0 to "zero") and supports up to two decimal places read digit by digit after "point".',
+        'Applies hyphenated compound words for numbers 21 through 99 (such as twenty-one and ninety-nine) and lets you toggle British "and" phrasing on or off.',
+        'Provides three letter-case modes (lowercase, Title Case keeping "and" lowercase mid-phrase, and UPPERCASE), quick sample buttons, Clear reset, Copy Words confirmation, and explicit error alerts when input is empty, non-numeric, or exceeds two decimal places.',
       ],
       exampleHeading: 'Example',
-      exampleInputLabel: 'Sample loan parameters',
-      exampleInput: 'Loan Amount (P): 10,000 | Annual Rate: 12% (r = 0.01/month) | Tenure: 12 Months',
-      exampleOutputLabel: 'Calculated EMI totals',
-      exampleOutput:
-        'Monthly EMI: 888.49\nTotal Interest: 661.85\nTotal Payment: 10,661.85',
+      exampleInputLabel: 'Sample input (lowercase, British "and" off)',
+      exampleInput: '1250',
+      exampleOutputLabel: 'Returned English words',
+      exampleOutput: 'one thousand two hundred fifty',
       exampleNote:
-        'Evaluating EMI = [10,000 × 0.01 × (1.01)^12] / [(1.01)^12 - 1] returns 888.49 per month; Month 1 applies 100.00 to interest and 788.49 toward reducing principal.',
+        'Turning on Include "and" changes the output to "one thousand two hundred and fifty", and switching to Title Case formats it as "One Thousand Two Hundred Fifty".',
       faqHeading: 'Frequently asked questions',
       faqs: [
         {
-          question: 'What does EMI mean?',
+          question: 'How do you write large numbers in English words?',
           answer:
-            'EMI stands for Equated Monthly Installment—a fixed monthly payment amount that pays off both loan principal and interest over a set number of months.',
+            'Large numbers are grouped into sets of three digits from right to left and named by scale: thousand, million, billion, trillion, quadrillion, quintillion, and sextillion. Each three-digit group is read on its own followed by its scale name.',
         },
         {
-          question: 'What formula does the Loan EMI Calculator use?',
+          question: 'How are decimals written in words by this converter?',
           answer:
-            'It uses the standard reducing-balance formula EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1], where P is loan amount, r is Annual Interest Rate / (12 × 100), and n is total months. When r is 0%, EMI equals P / n.',
+            'This tool supports up to two decimal places and reads the decimal point as "point" followed by each decimal digit individually. For example, 12.05 becomes "twelve point zero five" and 12.5 becomes "twelve point five".',
         },
         {
-          question: 'Does the EMI result include lender fees, taxes, or insurance?',
+          question: 'What is the difference between British "and" style and American style?',
           answer:
-            'No. The calculation models pure loan principal and nominal annual interest rate only. Origination fees, processing charges, taxes, or insurance premiums added by a lender are not included.',
+            'American style omits "and" between hundreds and tens or units (1250 is "one thousand two hundred fifty"). British style inserts "and" before the final tens or units in a group or at the end of a large number (1250 becomes "one thousand two hundred and fifty", and 1005 becomes "one thousand and five").',
         },
         {
-          question: 'Why does the interest portion drop every month in the table?',
+          question: 'How are negative numbers handled?',
           answer:
-            'Because monthly interest is computed on the remaining principal balance (Remaining Balance × r). As principal shrinks each month, less of the next EMI goes toward interest and more reduces the balance.',
+            'Any valid negative number starts with the word "minus" followed by the spelled-out value, such as -42 becoming "minus forty-two". Entering -0 outputs simply "zero".',
         },
       ],
       relatedHeading: 'Related tools',
-      relatedSlugs: ['compound-interest-calculator', 'percentage-calculator', 'break-even-calculator'],
+      relatedSlugs: ['roman-numeral-converter', 'case-converter', 'percentage-calculator'],
     },
   },
 
-  // 30) Compound Interest Calculator (/compound-interest-calculator/)
+  // 30) Roman Numeral Converter (/roman-numeral-converter/)
   {
-    id: 'compound-interest-calculator',
-    name: 'Compound Interest Calculator',
-    slug: 'compound-interest-calculator',
-    path: '/compound-interest-calculator/',
-    canonicalUrl: 'https://riadalashekin.com/compound-interest-calculator/',
+    id: 'roman-numeral-converter',
+    name: 'Roman Numeral Converter',
+    slug: 'roman-numeral-converter',
+    path: '/roman-numeral-converter/',
+    canonicalUrl: 'https://riadalashekin.com/roman-numeral-converter/',
     category: 'utility',
     schemaType: 'SoftwareApplication',
     softwareApplicationCategory: 'UtilitiesApplication',
-    badge: 'Finance Math',
+    badge: 'Number Utility',
     shortDescription:
-      'Project future value, cumulative interest, and year-by-year growth with yearly, quarterly, monthly, or daily compounding and monthly additions.',
-    seoTitle: 'Compound Interest Calculator - Calculate Investment Growth Over Time | Riad Al Ashekin',
+      'Convert whole numbers from 1 to 3999 into Roman numerals and decode canonical Roman numerals back to numbers with symbol breakdown.',
+    seoTitle: 'Roman Numeral Converter - Convert Numbers to Roman Numerals & Back | Riad Al Ashekin',
     metaDescription:
-      'Calculate compound interest online with optional monthly contributions. See the future value, total interest and a year-by-year table.',
-    h1: 'Compound Interest Calculator - Calculate Investment Growth Over Time',
+      'Convert numbers to Roman numerals and Roman numerals back to numbers online. Works from 1 to 3999, with a clear error for invalid numerals.',
+    h1: 'Roman Numeral Converter - Convert Numbers to Roman Numerals & Back',
     intro:
-      'Simulate long-term balance growth with custom starting principal, optional monthly additions, annual rate, and yearly, quarterly, monthly, or daily compounding—complete with a year-by-year ledger.',
+      'Translate whole numbers between 1 and 3999 into standard subtractive Roman numerals, or convert Roman numerals back into decimal integers. Displays a step-by-step symbol breakdown and rejects non-canonical or out-of-range inputs with a clear error message.',
     howToUse: [
-      'Enter Starting Principal (P) and Monthly Contribution (enter 0 if testing a lump sum only).',
-      'Set Annual Rate (%), Years (1–100), and Compounding frequency (Yearly, Quarterly, Monthly, or Daily).',
-      'Read Future Value, Total Contributions, and Total Interest cards immediately below.',
-      'Scroll the Year-by-Year table or click Copy Summary to save your figures.',
+      'Choose Number (1–3999) to Roman or Roman to Number at the top, or click Swap Direction anytime.',
+      'Type a whole number between 1 and 3999 or a Roman numeral such as MCMXCIV or MMXXVI.',
+      'Review the converted result along with the step-by-step symbol breakdown underneath.',
+      'Click Copy Result to copy the Roman numeral or decimal integer.',
     ],
     features: [
-      'Supports Yearly (1x), Quarterly (4x), Monthly (12x), and Daily (365x) compounding frequencies',
-      'Optional recurring monthly contributions simulated across each year',
-      'Year-by-year table showing Total Contributed, Cumulative Interest, and Ending Balance',
-      'Shows the exact base formula A = P × (1 + r / n)^(n × t) directly on the page',
+      'Bidirectional conversion between decimal integers (1–3999) and standard Roman numerals (I–MMMCMXCIX)',
+      'Strict canonical validation rejecting forms like IIII, VV, LL, DD, IL, IC, or out-of-range values',
+      'Live symbol breakdown showing each additive and subtractive token (for example, 1994 = M + CM + XC + IV)',
+      'Quick sample buttons, Swap Direction button, and one-click Copy Result',
     ],
     technicalExplanation: {
-      heading: 'How Compounding Period and Monthly Additions Interact',
-      body: 'Interest compounds onto both original principal and earlier accumulated interest, while optional monthly additions add fresh principal each month over the chosen horizon.',
+      heading: 'Canonical Subtractive Validation',
+      body: 'Validating Roman numerals against standard thousands, hundreds, tens, and ones patterns guarantees a one-to-one round trip between every numeral and its integer value from 1 to 3999.',
     },
     faqs: [
       {
-        question: 'What is the difference between compound interest and simple interest?',
+        question: 'Why do standard Roman numerals stop at 3999?',
         answer:
-          'Simple interest calculates returns only on the original starting principal each period. Compound interest calculates returns on the starting principal plus all interest previously earned, causing growth to accelerate over time.',
+          'Standard Roman notation uses up to three identical symbols in a row, so M can repeat at most three times (MMM = 3000), making 3999 (MMMCMXCIX) the highest value without overline bars (vinculum) for thousands.',
       },
       {
-        question: 'How does compounding frequency change the result?',
+        question: 'How does subtractive notation work in Roman numerals?',
         answer:
-          'Compounding more often (for example, Monthly 12x or Daily 365x vs. Yearly 1x) adds earned interest back into the balance sooner, resulting in slightly higher cumulative interest at the same annual nominal rate.',
+          'When a smaller symbol sits immediately before a larger one, its value is subtracted instead of added. Standard subtractive pairs are IV (4), IX (9), XL (40), XC (90), CD (400), and CM (900).',
       },
       {
-        question: 'What formula does this Compound Interest Calculator use?',
+        question: 'What is 2026 in Roman numerals?',
         answer:
-          'For lump sums it follows A = P × (1 + r / n)^(n × t), where r = Annual Rate / 100, n = compounding periods per year (1, 4, 12, or 365), and t = years; when Monthly Contributions > 0, each month adds the deposit and compounds per selected frequency n.',
+          '2026 in Roman numerals is MMXXVI, built from M (1000) + M (1000) + X (10) + X (10) + V (5) + I (1).',
       },
       {
-        question: 'Does the calculator guarantee investment returns or account for taxes?',
+        question: 'Why are numerals like IIII, VV, LL, DD, or IL rejected?',
         answer:
-          'No. It is strictly a mathematical projection based on the constant rate you enter and does not account for taxes, fees, inflation, or variable market returns.',
+          'This converter enforces standard canonical Roman rules where I, X, C, and M may repeat at most three times, V, L, and D never repeat, and only valid subtractive pairs (IV, IX, XL, XC, CD, CM) are allowed—so 4 must be written as IV and 49 as XLIX.',
       },
     ],
-    relatedToolSlugs: ['emi-calculator', 'percentage-calculator', 'profit-margin-calculator'],
+    relatedToolSlugs: ['number-to-words', 'text-to-binary', 'date-difference-calculator'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Compound Interest Calculator',
+      howToUseHeading: 'How to use the Roman Numeral Converter',
       howToUseSteps: [
-        'Enter your Starting Principal and any Monthly Contribution (use 0 for no recurring deposits).',
-        'Type the Annual Rate (%) and duration in Years (between 1 and 100).',
-        'Pick Compounding frequency: Yearly (1x), Quarterly (4x), Monthly (12x), or Daily (365x).',
-        'Review Future Value, Total Contributions, Total Interest, and the Year-by-Year table below.',
+        'Select either Number (1–3999) to Roman or Roman to Number at the top, or click Swap Direction to flip between modes using your current value.',
+        'Type an integer from 1 to 3999 or enter a Roman numeral string (lowercase or uppercase) in the input field.',
+        'Inspect the converted output card and the Symbol Breakdown row showing every additive and subtractive token.',
+        'Click Copy Result to copy the output to your clipboard, or tap any quick sample chip to test another value.',
       ],
-      checksOrShowsHeading: 'What the Compound Interest Calculator does',
+      checksOrShowsHeading: 'What the Roman Numeral Converter does',
       checksOrShowsIntro:
-        'The calculator runs deterministic period-by-period compounding math locally inside your browser:',
+        'Running completely in your browser, the converter validates inputs strictly against standard subtractive Roman rules and explains how each symbol adds up:',
       checksOrShowsPoints: [
-        'Follows A = P × (1 + r / n)^(n × t) for base principal compounding where r = Annual Rate / 100, n = 1, 4, 12, or 365, and t = years.',
-        'Adds Monthly Contribution before compounding each period (monthly uses 1 + r/12; daily uses (1 + r/365)^(365/12) per month; quarterly compounds every 3rd month by 1 + r/4; yearly compounds every 12th month by 1 + r).',
-        'Outputs Future Value, Total Contributions, and Total Interest alongside a full year-by-year table.',
-        'Validates non-negative inputs and years between 1 and 100 clearly.',
+        'Converts integers from 1 through 3999 into canonical Roman numerals using the ordered table M (1000), CM (900), D (500), CD (400), C (100), XC (90), L (50), XL (40), X (10), IX (9), V (5), IV (4), and I (1).',
+        'Decodes Roman numerals back into integers (accepting uppercase or lowercase input) while verifying that every input matches canonical Roman structure and round-trips cleanly.',
+        'Rejects decimals, zero, negative numbers, numbers above 3999, disallowed letters, and non-canonical forms such as IIII, VV, LL, DD, IL, or IC with clear error messages.',
+        'Displays a live Symbol Breakdown showing both the combined formula (such as 1994 = M + CM + XC + IV) and individual token badges, plus Swap Direction and Copy Result controls.',
       ],
       exampleHeading: 'Example',
-      exampleInputLabel: 'Sample lump-sum growth calculation',
-      exampleInput: 'Starting Principal: 10,000 | Monthly Contribution: 0 | Annual Rate: 6% | Years: 5 | Compounding: Monthly (12x)',
-      exampleOutputLabel: 'Projected output',
-      exampleOutput:
-        'Future Value: 13,488.50\nTotal Contributions: 10,000.00\nTotal Interest: 3,488.50',
+      exampleInputLabel: 'Sample input (Number to Roman mode)',
+      exampleInput: '1994',
+      exampleOutputLabel: 'Returned Roman numeral and symbol breakdown',
+      exampleOutput: 'MCMXCIV\n\nSymbol Breakdown: 1994 = M + CM + XC + IV\nTokens: M = 1000, CM = 900, XC = 90, IV = 4',
       exampleNote:
-        'Matches the exact formula A = 10,000 × (1 + 0.06 / 12)^(12 × 5) = 13,488.50.',
+        'Subtractive pairs CM (900), XC (90), and IV (4) keep the numeral concise, and clicking Swap Direction switches straight to Roman to Number mode to convert MCMXCIV back to 1994.',
       faqHeading: 'Frequently asked questions',
       faqs: [
         {
-          question: 'What is the difference between compound interest and simple interest?',
+          question: 'Why do standard Roman numerals stop at 3999?',
           answer:
-            'Simple interest calculates returns only on the original starting principal each period. Compound interest calculates returns on the starting principal plus all interest previously earned, causing growth to accelerate over time.',
+            'Standard Roman notation uses up to three identical symbols in a row, so M can repeat at most three times (MMM = 3000), making 3999 (MMMCMXCIX) the highest value without overline bars (vinculum) for thousands.',
         },
         {
-          question: 'How does compounding frequency change the result?',
+          question: 'How does subtractive notation work in Roman numerals?',
           answer:
-            'Compounding more often (for example, Monthly 12x or Daily 365x vs. Yearly 1x) adds earned interest back into the balance sooner, resulting in slightly higher cumulative interest at the same annual nominal rate.',
+            'When a smaller symbol sits immediately before a larger one, its value is subtracted instead of added. Standard subtractive pairs are IV (4), IX (9), XL (40), XC (90), CD (400), and CM (900).',
         },
         {
-          question: 'What formula does this Compound Interest Calculator use?',
+          question: 'What is 2026 in Roman numerals?',
           answer:
-            'For lump sums it follows A = P × (1 + r / n)^(n × t), where r = Annual Rate / 100, n = compounding periods per year (1, 4, 12, or 365), and t = years; when Monthly Contributions > 0, each month adds the deposit and compounds per selected frequency n.',
+            '2026 in Roman numerals is MMXXVI, built from M (1000) + M (1000) + X (10) + X (10) + V (5) + I (1).',
         },
         {
-          question: 'Does the calculator guarantee investment returns or account for taxes?',
+          question: 'Why are numerals like IIII, VV, LL, DD, or IL rejected?',
           answer:
-            'No. It is strictly a mathematical projection based on the constant rate you enter and does not account for taxes, fees, inflation, or variable market returns.',
+            'This converter enforces standard canonical Roman rules where I, X, C, and M may repeat at most three times, V, L, and D never repeat, and only valid subtractive pairs (IV, IX, XL, XC, CD, CM) are allowed—so 4 must be written as IV and 49 as XLIX.',
         },
       ],
       relatedHeading: 'Related tools',
-      relatedSlugs: ['emi-calculator', 'percentage-calculator', 'profit-margin-calculator'],
+      relatedSlugs: ['number-to-words', 'text-to-binary', 'date-difference-calculator'],
     },
   },
 
@@ -944,7 +942,7 @@ export const utilityCalcTools: ToolRegistryItem[] = [
           'If variable cost equals or exceeds unit price, contribution margin is zero or negative and fixed costs can never be paid off, so the calculator displays an error warning.',
       },
     ],
-    relatedToolSlugs: ['profit-margin-calculator', 'roas-calculator', 'emi-calculator'],
+    relatedToolSlugs: ['profit-margin-calculator', 'roas-calculator', 'percentage-calculator'],
     belowSectionGuide: {
       howToUseHeading: 'How to use the Break-Even Calculator',
       howToUseSteps: [
@@ -994,7 +992,7 @@ export const utilityCalcTools: ToolRegistryItem[] = [
         },
       ],
       relatedHeading: 'Related tools',
-      relatedSlugs: ['profit-margin-calculator', 'roas-calculator', 'emi-calculator'],
+      relatedSlugs: ['profit-margin-calculator', 'roas-calculator', 'percentage-calculator'],
     },
   },
 

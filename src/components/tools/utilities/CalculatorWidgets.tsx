@@ -330,248 +330,449 @@ export function DateDifferenceWidget() {
 }
 
 /* ============================================================================
- * 29) Loan EMI Calculator (/emi-calculator/)
+ * 29) Number to Words Converter (/number-to-words/)
  * ========================================================================== */
-export function EmiCalculatorWidget() {
-  const [principal, setPrincipal] = useState(50000);
-  const [annualRate, setAnnualRate] = useState(8.5);
-  const [tenure, setTenure] = useState(36);
-  const [unit, setUnit] = useState<'months' | 'years'>('months');
+const NTW_ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const NTW_TEENS = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const NTW_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const NTW_SCALES = ['', 'thousand', 'million', 'billion', 'trillion', 'quadrillion', 'quintillion', 'sextillion'];
 
-  const calc = useMemo(() => {
-    const months = unit === 'years' ? Math.round(tenure * 12) : Math.round(tenure);
-    if (principal <= 0 || annualRate < 0 || months <= 0) {
-      return { error: 'Enter a positive loan amount, non-negative interest rate, and positive tenure.', data: null };
+function chunkToWords(num: number, useAnd: boolean): string {
+  const hundreds = Math.floor(num / 100);
+  const rem = num % 100;
+  const parts: string[] = [];
+  if (hundreds > 0) {
+    parts.push(`${NTW_ONES[hundreds]} hundred`);
+    if (rem > 0 && useAnd) parts.push('and');
+  }
+  if (rem >= 10 && rem <= 19) {
+    parts.push(NTW_TEENS[rem - 10]);
+  } else {
+    const tensDigit = Math.floor(rem / 10);
+    const onesDigit = rem % 10;
+    if (tensDigit >= 2 && onesDigit > 0) {
+      parts.push(`${NTW_TENS[tensDigit]}-${NTW_ONES[onesDigit]}`);
+    } else if (tensDigit >= 2) {
+      parts.push(NTW_TENS[tensDigit]);
+    } else if (onesDigit > 0) {
+      parts.push(NTW_ONES[onesDigit]);
     }
-    const r = annualRate / 12 / 100;
-    const emi = r === 0 ? principal / months : (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
-    const totalPayment = emi * months;
-    const totalInterest = totalPayment - principal;
+  }
+  return parts.join(' ');
+}
 
-    const schedule: Array<{ month: number; payment: number; principalPaid: number; interestPaid: number; balance: number }> = [];
-    let balance = principal;
-    for (let m = 1; m <= months; m++) {
-      const interestPaid = balance * r;
-      const principalPaid = Math.min(balance, emi - interestPaid);
-      balance = Math.max(0, balance - principalPaid);
-      schedule.push({ month: m, payment: principalPaid + interestPaid, principalPaid, interestPaid, balance });
+function integerStrToWords(intStr: string, useAnd: boolean): string {
+  const clean = intStr.replace(/^0+/, '') || '0';
+  if (clean === '0') return 'zero';
+
+  const chunks: number[] = [];
+  for (let i = clean.length; i > 0; i -= 3) {
+    chunks.push(Number(clean.slice(Math.max(0, i - 3), i)));
+  }
+
+  const words: string[] = [];
+  for (let idx = chunks.length - 1; idx >= 0; idx--) {
+    const chunk = chunks[idx];
+    if (chunk === 0) continue;
+    const isLowestUnderHundred = idx === 0 && chunks.length > 1 && chunk < 100;
+    const chunkWords = chunkToWords(chunk, useAnd);
+    if (useAnd && isLowestUnderHundred) {
+      words.push(`and ${chunkWords}`);
+    } else {
+      words.push(NTW_SCALES[idx] ? `${chunkWords} ${NTW_SCALES[idx]}` : chunkWords);
+    }
+  }
+  return words.join(' ');
+}
+
+function formatWordCase(text: string, mode: 'lower' | 'title' | 'upper'): string {
+  if (mode === 'upper') return text.toUpperCase();
+  if (mode === 'lower') return text.toLowerCase();
+  return text
+    .split(' ')
+    .map((word, idx) => {
+      if (word === 'and' && idx > 0) return 'and';
+      return word
+        .split('-')
+        .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1).toLowerCase() : part))
+        .join('-');
+    })
+    .join(' ');
+}
+
+export function NumberToWordsWidget() {
+  const [rawInput, setRawInput] = useState('1250');
+  const [caseMode, setCaseMode] = useState<'lower' | 'title' | 'upper'>('lower');
+  const [britishAnd, setBritishAnd] = useState(false);
+
+  const result = useMemo(() => {
+    const trimmed = rawInput.trim().replace(/,/g, '');
+    if (!trimmed) return { error: 'Enter a number to convert into English words.', words: '' };
+    if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(trimmed)) {
+      return { error: 'Invalid number format. Enter digits with an optional minus sign and up to 2 decimal places (for example, 1250, -42, or 12.34).', words: '' };
     }
 
-    return { error: null, data: { emi, totalInterest, totalPayment, months, schedule } };
-  }, [principal, annualRate, tenure, unit]);
+    const isNegative = trimmed.startsWith('-');
+    const unsigned = trimmed.replace(/^[+-]/, '');
+    const [rawInt = '0', rawDec] = unsigned.split('.');
 
-  const copyStr = calc.data
-    ? `Monthly EMI: ${fmt(calc.data.emi)} | Total Interest: ${fmt(calc.data.totalInterest)} | Total Payment: ${fmt(calc.data.totalPayment)} (${calc.data.months} months)`
-    : '';
+    if (rawDec !== undefined && rawDec.length > 2) {
+      return { error: 'Decimals are supported up to 2 decimal places (for example, 12.34).', words: '' };
+    }
+
+    const cleanInt = rawInt.replace(/^0+/, '') || '0';
+    if (cleanInt.length > 24) {
+      return { error: 'Number is too large. Enter up to 24 integer digits (up to sextillions).', words: '' };
+    }
+
+    const intWords = integerStrToWords(cleanInt, britishAnd);
+    const hasDecimalPart = rawDec !== undefined && rawDec.length > 0;
+    const isZero = cleanInt === '0' && (!hasDecimalPart || /^0+$/.test(rawDec!));
+
+    let full = intWords;
+    if (hasDecimalPart) {
+      const decWords = rawDec!
+        .split('')
+        .map((d) => (d === '0' ? 'zero' : NTW_ONES[Number(d)]))
+        .join(' ');
+      full = `${intWords} point ${decWords}`;
+    }
+    if (isNegative && !isZero) {
+      full = `minus ${full}`;
+    }
+
+    return { error: null, words: formatWordCase(full, caseMode) };
+  }, [rawInput, caseMode, britishAnd]);
 
   return (
     <div className="bg-white rounded-2xl border border-brand-200 p-6 md:p-8 shadow-sm space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
         <div className="space-y-1.5">
-          <label htmlFor="emi-p" className="block text-xs font-bold text-brand-900">Loan Amount</label>
-          <input id="emi-p" type="number" min={1} value={principal} onChange={(e) => setPrincipal(Number(e.target.value))} className={`${inputCls} font-mono`} />
+          <label htmlFor="ntw-input" className="block text-xs font-bold text-brand-900">
+            Enter Number (integers, negatives, or up to 2 decimals)
+          </label>
+          <input
+            id="ntw-input"
+            type="text"
+            inputMode="decimal"
+            value={rawInput}
+            onChange={(e) => setRawInput(e.target.value)}
+            placeholder="e.g. 1250, -45, 99.75"
+            className={`${inputCls} font-mono`}
+          />
         </div>
-        <div className="space-y-1.5">
-          <label htmlFor="emi-r" className="block text-xs font-bold text-brand-900">Annual Interest Rate (%)</label>
-          <input id="emi-r" type="number" min={0} step={0.1} value={annualRate} onChange={(e) => setAnnualRate(Number(e.target.value))} className={`${inputCls} font-mono`} />
-        </div>
-        <div className="space-y-1.5">
-          <label htmlFor="emi-t" className="block text-xs font-bold text-brand-900">Loan Tenure</label>
-          <div className="flex gap-2">
-            <input id="emi-t" type="number" min={1} value={tenure} onChange={(e) => setTenure(Number(e.target.value))} className={`${inputCls} font-mono`} />
-            <select aria-label="Tenure unit" value={unit} onChange={(e) => setUnit(e.target.value as 'months' | 'years')} className={selectCls}>
-              <option value="months">Months</option>
-              <option value="years">Years</option>
-            </select>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex gap-1.5" role="group" aria-label="Output letter case">
+            {[
+              { id: 'lower' as const, label: 'lowercase' },
+              { id: 'title' as const, label: 'Title Case' },
+              { id: 'upper' as const, label: 'UPPERCASE' },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setCaseMode(opt.id)}
+                className={`min-h-[40px] px-3 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+                  caseMode === opt.id
+                    ? 'bg-accent-600 text-white'
+                    : 'bg-brand-50 text-brand-800 border border-brand-200 hover:bg-brand-100'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
-      <ErrorBanner message={calc.error} />
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <label className="inline-flex items-center gap-2 text-xs sm:text-sm cursor-pointer">
+          <input
+            type="checkbox"
+            checked={britishAnd}
+            onChange={(e) => setBritishAnd(e.target.checked)}
+            className="w-4 h-4 accent-accent-600 rounded"
+          />
+          <span className="font-medium text-brand-900">Include &quot;and&quot; (British style, e.g. one hundred and twenty)</span>
+        </label>
 
-      {calc.data && (
-        <>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-brand-950 text-white">
-              <div className="text-[11px] font-bold text-brand-300 uppercase">Monthly EMI</div>
-              <div className="text-2xl font-mono font-bold tabular-nums">{fmt(calc.data.emi)}</div>
-            </div>
-            <div className="p-4 rounded-xl bg-brand-50 border border-brand-200">
-              <div className="text-[11px] font-bold text-brand-600 uppercase">Total Interest</div>
-              <div className="text-2xl font-mono font-bold tabular-nums text-brand-950">{fmt(calc.data.totalInterest)}</div>
-            </div>
-            <div className="p-4 rounded-xl bg-brand-50 border border-brand-200">
-              <div className="text-[11px] font-bold text-brand-600 uppercase">Total Payment</div>
-              <div className="text-2xl font-mono font-bold tabular-nums text-brand-950">{fmt(calc.data.totalPayment)}</div>
+        <div className="flex flex-wrap gap-2">
+          {['1250', '-42.05', '1000000'].map((sample) => (
+            <button
+              key={sample}
+              type="button"
+              onClick={() => setRawInput(sample)}
+              className="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 border border-brand-200 text-xs font-mono text-brand-800 cursor-pointer"
+            >
+              {sample}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <ErrorBanner message={result.error} />
+
+      {result.words && (
+        <div className="p-5 rounded-xl bg-brand-950 text-white space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-xs font-bold text-brand-300 uppercase">English Words Output</span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setRawInput('')}
+                className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-xl bg-brand-800 hover:bg-brand-700 text-brand-100 text-xs font-semibold cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> Clear
+              </button>
+              <CopyButton text={result.words} label="Copy Words" />
             </div>
           </div>
-
-          <div className="flex justify-end">
-            <CopyButton text={copyStr} label="Copy Summary" />
+          <div className="text-lg sm:text-xl font-semibold leading-relaxed text-emerald-300 break-words">
+            {result.words}
           </div>
-
-          <div className="overflow-x-auto max-h-72 border border-brand-200 rounded-xl">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-brand-50 border-b border-brand-200 sticky top-0 text-brand-700 font-bold">
-                <tr>
-                  <th className="py-2.5 px-3">Month</th>
-                  <th className="py-2.5 px-3">Payment</th>
-                  <th className="py-2.5 px-3">Principal</th>
-                  <th className="py-2.5 px-3">Interest</th>
-                  <th className="py-2.5 px-3">Remaining Balance</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-brand-100 font-mono tabular-nums">
-                {calc.data.schedule.map((row) => (
-                  <tr key={row.month}>
-                    <td className="py-2 px-3">{row.month}</td>
-                    <td className="py-2 px-3">{fmt(row.payment)}</td>
-                    <td className="py-2 px-3 text-emerald-700">{fmt(row.principalPaid)}</td>
-                    <td className="py-2 px-3 text-brand-700">{fmt(row.interestPaid)}</td>
-                    <td className="py-2 px-3">{fmt(row.balance)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+        </div>
       )}
 
-      <FormulaBox formula="EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1], where r = Annual Rate / (12 × 100) and n = total months (if r = 0, EMI = P / n)." />
+      <FormulaBox
+        title="Conversion Rules Used"
+        formula='Groups digits into 3-digit scale chunks (thousand, million, billion, trillion...), reads negative signs as "minus", and reads up to 2 decimal digits individually after "point".'
+      />
     </div>
   );
 }
 
 /* ============================================================================
- * 30) Compound Interest Calculator (/compound-interest-calculator/)
+ * 30) Roman Numeral Converter (/roman-numeral-converter/)
  * ========================================================================== */
-export function CompoundInterestWidget() {
-  const [principal, setPrincipal] = useState(10000);
-  const [rate, setRate] = useState(7);
-  const [years, setYears] = useState(10);
-  const [freq, setFreq] = useState<1 | 4 | 12 | 365>(12);
-  const [monthlyContrib, setMonthlyContrib] = useState(200);
+const ROMAN_PAIRS: Array<[number, string]> = [
+  [1000, 'M'],
+  [900, 'CM'],
+  [500, 'D'],
+  [400, 'CD'],
+  [100, 'C'],
+  [90, 'XC'],
+  [50, 'L'],
+  [40, 'XL'],
+  [10, 'X'],
+  [9, 'IX'],
+  [5, 'V'],
+  [4, 'IV'],
+  [1, 'I'],
+];
+
+const ROMAN_VALUES: Record<string, number> = {
+  I: 1,
+  V: 5,
+  X: 10,
+  L: 50,
+  C: 100,
+  D: 500,
+  M: 1000,
+};
+
+const STRICT_ROMAN_RE = /^M{0,3}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/;
+
+function intToRomanParts(n: number): { roman: string; tokens: Array<{ symbol: string; value: number }> } {
+  let rem = n;
+  const tokens: Array<{ symbol: string; value: number }> = [];
+  for (const [val, sym] of ROMAN_PAIRS) {
+    while (rem >= val) {
+      tokens.push({ symbol: sym, value: val });
+      rem -= val;
+    }
+  }
+  return { roman: tokens.map((t) => t.symbol).join(''), tokens };
+}
+
+function parseRomanToTokens(input: string): { value: number; tokens: Array<{ symbol: string; value: number }> } | { error: string } {
+  const clean = input.trim().toUpperCase();
+  if (!clean) return { error: 'Enter a Roman numeral using letters I, V, X, L, C, D, or M.' };
+  if (!/^[IVXLCDM]+$/.test(clean)) {
+    return { error: 'Invalid character found. Standard Roman numerals only use I, V, X, L, C, D, and M.' };
+  }
+  if (!STRICT_ROMAN_RE.test(clean)) {
+    return {
+      error: `Invalid or non-canonical Roman numeral "${clean}". Standard Roman rules forbid forms like IIII, VV, LL, DD, IL, or IC (for example, use IV for 4 and XLIX for 49).`,
+    };
+  }
+
+  let total = 0;
+  let i = 0;
+  const tokens: Array<{ symbol: string; value: number }> = [];
+  while (i < clean.length) {
+    const cur = ROMAN_VALUES[clean[i]];
+    const next = i + 1 < clean.length ? ROMAN_VALUES[clean[i + 1]] : 0;
+    if (next > cur) {
+      tokens.push({ symbol: clean[i] + clean[i + 1], value: next - cur });
+      total += next - cur;
+      i += 2;
+    } else {
+      tokens.push({ symbol: clean[i], value: cur });
+      total += cur;
+      i += 1;
+    }
+  }
+
+  if (total < 1 || total > 3999 || intToRomanParts(total).roman !== clean) {
+    return { error: `Invalid Roman numeral "${clean}". Values must be canonical Roman numerals between 1 (I) and 3999 (MMMCMXCIX).` };
+  }
+
+  return { value: total, tokens };
+}
+
+export function RomanNumeralWidget() {
+  const [mode, setMode] = useState<'num-to-roman' | 'roman-to-num'>('num-to-roman');
+  const [inputVal, setInputVal] = useState('1994');
 
   const calc = useMemo(() => {
-    if (principal < 0 || rate < 0 || years < 1 || years > 100 || monthlyContrib < 0) {
-      return { error: 'Enter non-negative amounts and years between 1 and 100.', data: null };
-    }
-    const r = rate / 100;
-    const rows: Array<{ year: number; deposits: number; interestEarned: number; endBalance: number }> = [];
-    let balance = principal;
-    let totalDeposits = principal;
-
-    for (let yr = 1; yr <= years; yr++) {
-      // Simulate month by month with compounding factor matched to selected frequency
-      for (let m = 1; m <= 12; m++) {
-        balance += monthlyContrib;
-        totalDeposits += monthlyContrib;
-        if (freq === 12) {
-          balance *= 1 + r / 12;
-        } else if (freq === 365) {
-          balance *= Math.pow(1 + r / 365, 365 / 12);
-        } else if (freq === 4 && m % 3 === 0) {
-          balance *= 1 + r / 4;
-        } else if (freq === 1 && m === 12) {
-          balance *= 1 + r;
-        }
+    if (mode === 'num-to-roman') {
+      const trimmed = inputVal.trim();
+      if (!trimmed) return { error: 'Enter a whole number between 1 and 3999.', data: null };
+      if (!/^-?\d+$/.test(trimmed)) {
+        return { error: 'Enter a whole integer between 1 and 3999 (decimals and letters are not valid here).', data: null };
       }
-      rows.push({
-        year: yr,
-        deposits: totalDeposits,
-        interestEarned: balance - totalDeposits,
-        endBalance: balance,
-      });
+      const num = Number(trimmed);
+      if (num < 1 || num > 3999) {
+        return { error: 'Standard Roman numerals work strictly from 1 to 3999.', data: null };
+      }
+      const { roman, tokens } = intToRomanParts(num);
+      return {
+        error: null,
+        data: {
+          output: roman,
+          numberValue: num,
+          romanValue: roman,
+          tokens,
+          breakdown: `${num} = ${tokens.map((t) => t.symbol).join(' + ')}`,
+        },
+      };
     }
 
-    const futureValue = rows[rows.length - 1]?.endBalance ?? principal;
-    const totalInterest = futureValue - totalDeposits;
-    return { error: null, data: { futureValue, totalDeposits, totalInterest, rows } };
-  }, [principal, rate, years, freq, monthlyContrib]);
+    const parsed = parseRomanToTokens(inputVal);
+    if ('error' in parsed) {
+      return { error: parsed.error, data: null };
+    }
+    const cleanRoman = inputVal.trim().toUpperCase();
+    return {
+      error: null,
+      data: {
+        output: String(parsed.value),
+        numberValue: parsed.value,
+        romanValue: cleanRoman,
+        tokens: parsed.tokens,
+        breakdown: `${cleanRoman} = ${parsed.tokens.map((t) => `${t.symbol} (${t.value})`).join(' + ')} = ${parsed.value}`,
+      },
+    };
+  }, [mode, inputVal]);
 
-  const summary = calc.data
-    ? `Future Value: ${fmt(calc.data.futureValue)} | Total Contributions: ${fmt(calc.data.totalDeposits)} | Total Interest: ${fmt(calc.data.totalInterest)}`
-    : '';
+  const handleSwap = () => {
+    if (mode === 'num-to-roman') {
+      const next = calc.data ? calc.data.romanValue : 'MCMXCIV';
+      setMode('roman-to-num');
+      setInputVal(next);
+    } else {
+      const next = calc.data ? String(calc.data.numberValue) : '1994';
+      setMode('num-to-roman');
+      setInputVal(next);
+    }
+  };
 
   return (
     <div className="bg-white rounded-2xl border border-brand-200 p-6 md:p-8 shadow-sm space-y-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        <div className="space-y-1.5">
-          <label htmlFor="ci-p" className="block text-xs font-bold text-brand-900">Starting Principal</label>
-          <input id="ci-p" type="number" min={0} value={principal} onChange={(e) => setPrincipal(Number(e.target.value))} className={`${inputCls} font-mono`} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => { setMode('num-to-roman'); setInputVal('1994'); }}
+            className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+              mode === 'num-to-roman' ? 'bg-accent-600 text-white' : 'bg-brand-50 text-brand-800 border border-brand-200'
+            }`}
+          >
+            Number (1–3999) to Roman
+          </button>
+          <button
+            type="button"
+            onClick={() => { setMode('roman-to-num'); setInputVal('MMXXVI'); }}
+            className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+              mode === 'roman-to-num' ? 'bg-accent-600 text-white' : 'bg-brand-50 text-brand-800 border border-brand-200'
+            }`}
+          >
+            Roman to Number
+          </button>
         </div>
-        <div className="space-y-1.5">
-          <label htmlFor="ci-c" className="block text-xs font-bold text-brand-900">Monthly Contribution</label>
-          <input id="ci-c" type="number" min={0} value={monthlyContrib} onChange={(e) => setMonthlyContrib(Number(e.target.value))} className={`${inputCls} font-mono`} />
-        </div>
-        <div className="space-y-1.5">
-          <label htmlFor="ci-r" className="block text-xs font-bold text-brand-900">Annual Rate (%)</label>
-          <input id="ci-r" type="number" min={0} step={0.1} value={rate} onChange={(e) => setRate(Number(e.target.value))} className={`${inputCls} font-mono`} />
-        </div>
-        <div className="space-y-1.5">
-          <label htmlFor="ci-y" className="block text-xs font-bold text-brand-900">Years</label>
-          <input id="ci-y" type="number" min={1} max={100} value={years} onChange={(e) => setYears(Number(e.target.value))} className={`${inputCls} font-mono`} />
-        </div>
-        <div className="space-y-1.5">
-          <label htmlFor="ci-f" className="block text-xs font-bold text-brand-900">Compounding</label>
-          <select id="ci-f" value={freq} onChange={(e) => setFreq(Number(e.target.value) as 1 | 4 | 12 | 365)} className={`${selectCls} w-full`}>
-            <option value={1}>Yearly (1×)</option>
-            <option value={4}>Quarterly (4×)</option>
-            <option value={12}>Monthly (12×)</option>
-            <option value={365}>Daily (365×)</option>
-          </select>
-        </div>
+
+        <button type="button" onClick={handleSwap} className={secondaryBtnCls}>
+          <ArrowLeftRight className="w-3.5 h-3.5" /> Swap Direction
+        </button>
+      </div>
+
+      <div className="space-y-1.5">
+        <label htmlFor="rn-input" className="block text-xs font-bold text-brand-900">
+          {mode === 'num-to-roman' ? 'Enter Integer (1 to 3999)' : 'Enter Roman Numeral (I to MMMCMXCIX)'}
+        </label>
+        <input
+          id="rn-input"
+          type="text"
+          value={inputVal}
+          onChange={(e) => setInputVal(e.target.value)}
+          placeholder={mode === 'num-to-roman' ? 'e.g. 1994 or 2026' : 'e.g. MCMXCIV or MMXXVI'}
+          className={`${inputCls} font-mono uppercase`}
+        />
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {(mode === 'num-to-roman' ? ['4', '49', '1994', '2026', '3999'] : ['IV', 'XLIX', 'MCMXCIV', 'MMXXVI', 'MMMCMXCIX']).map((sample) => (
+          <button
+            key={sample}
+            type="button"
+            onClick={() => setInputVal(sample)}
+            className="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 border border-brand-200 text-xs font-mono text-brand-800 cursor-pointer"
+          >
+            {sample}
+          </button>
+        ))}
       </div>
 
       <ErrorBanner message={calc.error} />
 
       {calc.data && (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-brand-950 text-white">
-              <div className="text-[11px] font-bold text-brand-300 uppercase">Future Value</div>
-              <div className="text-2xl font-mono font-bold tabular-nums">{fmt(calc.data.futureValue)}</div>
+          <div className="p-5 rounded-xl bg-brand-950 text-white flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div className="text-xs font-bold text-brand-300 uppercase">
+                {mode === 'num-to-roman' ? 'Roman Numeral Output' : 'Decimal Number Output'}
+              </div>
+              <div className="text-3xl font-mono font-extrabold tracking-wide text-emerald-300 mt-1">
+                {calc.data.output}
+              </div>
             </div>
-            <div className="p-4 rounded-xl bg-brand-50 border border-brand-200">
-              <div className="text-[11px] font-bold text-brand-600 uppercase">Total Contributions</div>
-              <div className="text-2xl font-mono font-bold tabular-nums text-brand-950">{fmt(calc.data.totalDeposits)}</div>
-            </div>
-            <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-              <div className="text-[11px] font-bold text-emerald-700 uppercase">Total Interest</div>
-              <div className="text-2xl font-mono font-bold tabular-nums text-emerald-900">{fmt(calc.data.totalInterest)}</div>
-            </div>
+            <CopyButton text={calc.data.output} label="Copy Result" />
           </div>
 
-          <div className="flex justify-end">
-            <CopyButton text={summary} label="Copy Summary" />
-          </div>
-
-          <div className="overflow-x-auto max-h-64 border border-brand-200 rounded-xl">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-brand-50 border-b border-brand-200 sticky top-0 font-bold text-brand-700">
-                <tr>
-                  <th className="py-2.5 px-3">Year</th>
-                  <th className="py-2.5 px-3">Total Contributed</th>
-                  <th className="py-2.5 px-3">Cumulative Interest</th>
-                  <th className="py-2.5 px-3">Ending Balance</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-brand-100 font-mono tabular-nums">
-                {calc.data.rows.map((r) => (
-                  <tr key={r.year}>
-                    <td className="py-2 px-3">{r.year}</td>
-                    <td className="py-2 px-3">{fmt(r.deposits)}</td>
-                    <td className="py-2 px-3 text-emerald-700">{fmt(r.interestEarned)}</td>
-                    <td className="py-2 px-3 font-bold">{fmt(r.endBalance)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="p-4 rounded-xl bg-brand-50/70 border border-brand-200 space-y-3">
+            <div className="text-xs font-bold text-brand-700 uppercase">Symbol Breakdown</div>
+            <div className="text-sm font-mono font-bold text-brand-950">{calc.data.breakdown}</div>
+            <div className="flex flex-wrap gap-2">
+              {calc.data.tokens.map((t, idx) => (
+                <span
+                  key={`${t.symbol}-${idx}`}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-brand-200 text-xs font-mono text-brand-900"
+                >
+                  <strong className="text-accent-700">{t.symbol}</strong>
+                  <span className="text-brand-500">=</span>
+                  <span>{t.value}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </>
       )}
 
-      <FormulaBox formula="Base formula: A = P × (1 + r / n)^(n × t), compounded per period n with optional monthly contributions added before each period's interest." />
+      <FormulaBox
+        title="Standard Subtractive Roman Numerals"
+        formula="M = 1000, CM = 900, D = 500, CD = 400, C = 100, XC = 90, L = 50, XL = 40, X = 10, IX = 9, V = 5, IV = 4, I = 1 (valid range: 1 to 3999)."
+      />
     </div>
   );
 }

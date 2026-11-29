@@ -38,7 +38,13 @@ export const BLOG_FEATURED_IMAGES: Record<string, string> = {
   '/top-10-seo-agencies-in-bangladesh/': '/images/featured-top-10-seo-agencies-bangladesh.svg',
   '/20-best-seo-experts-in-bangladesh/': '/images/featured-20-best-seo-experts-bangladesh.svg',
   '/how-to-create-perfect-meta-titles-a-step-by-step-guide-for-seo/': '/images/featured-meta-titles-guide.svg',
-  '/top-10-saas-development-companies-usa/': '/images/saas-architecture-cover.svg'
+  '/top-10-saas-development-companies-usa/': '/images/saas-architecture-cover.svg',
+  '/best-web-hosting-in-bangladesh/': '/images/featured-web-hosting-bangladesh.svg',
+  '/best-ecommerce-websites-in-bangladesh/': '/images/featured-ecommerce-websites-bangladesh.svg',
+  '/best-isp-in-bangladesh/': '/images/featured-isp-bangladesh.svg',
+  '/best-business-ideas-in-bangladesh/': '/images/featured-business-ideas-bangladesh.svg',
+  '/best-digital-marketing-courses-in-bangladesh/': '/images/featured-digital-marketing-courses-bangladesh.svg',
+  '/best-accounting-software-in-bangladesh/': '/images/featured-accounting-software-bangladesh.svg'
 };
 
 /**

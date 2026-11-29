@@ -57,6 +57,104 @@ function portraitSaverPlugin(): Plugin {
         }
         next();
       });
+
+      server.middlewares.use(async (req, res, next) => {
+        if (req.method !== 'GET' || !req.url) return next();
+        const rawPath = req.url.split('?')[0].split('#')[0];
+        if (
+          rawPath.startsWith('/@') ||
+          rawPath.startsWith('/src/') ||
+          rawPath.startsWith('/node_modules/') ||
+          rawPath.startsWith('/api/') ||
+          rawPath.includes('.')
+        ) {
+          return next();
+        }
+        const accept = req.headers.accept || '';
+        if (accept && !accept.includes('text/html') && !accept.includes('*/*')) {
+          return next();
+        }
+
+        const cleanPath = rawPath.replace(/\/+$/, '') || '/';
+        const staticRoots = ['/consulting-preview', '/seo-legacy-homepage', '/seo-home', '/sitemap'];
+        if (cleanPath === '/' || staticRoots.includes(cleanPath)) {
+          return next();
+        }
+
+        try {
+          const mod = await server.ssrLoadModule('/src/data/pagesRegistry.ts');
+          if (mod.getPageBySlug(rawPath)) {
+            return next();
+          }
+          res.statusCode = 404;
+          const template = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+          const html = await server.transformIndexHtml(req.url, template);
+          res.setHeader('Content-Type', 'text/html; charset=utf-8');
+          res.end(html);
+          return;
+        } catch {
+          return next();
+        }
+      });
+    },
+    configurePreviewServer(server) {
+      const distDir = path.resolve(process.cwd(), 'dist');
+      const aliasMap: Record<string, string> = {
+        '/consulting-preview': '/index.html',
+        '/seo-home': '/index.html',
+        '/seo-legacy-homepage': '/index.html',
+        '/what-is-a-single-page-application-spa': '/what-is-a-single-page-application/index.html',
+        '/single-page-application': '/what-is-a-single-page-application/index.html',
+        '/spa': '/what-is-a-single-page-application/index.html',
+        '/10-best-erp-software-in-bangladesh': '/best-erp-software-in-bangladesh/index.html',
+        '/erp-software-in-bangladesh': '/best-erp-software-in-bangladesh/index.html',
+        '/10-best-pos-software-in-bangladesh': '/best-pos-software-in-bangladesh/index.html',
+        '/pos-software-in-bangladesh': '/best-pos-software-in-bangladesh/index.html',
+        '/10-best-hr-software-in-bangladesh': '/best-hr-software-in-bangladesh/index.html',
+        '/hr-software-in-bangladesh': '/best-hr-software-in-bangladesh/index.html',
+        '/10-best-pharmacy-management-software-in-bangladesh': '/best-pharmacy-management-software-in-bangladesh/index.html',
+        '/pharmacy-management-software-in-bangladesh': '/best-pharmacy-management-software-in-bangladesh/index.html',
+        '/10-best-hospital-management-software-in-bangladesh': '/best-hospital-management-software-in-bangladesh/index.html',
+        '/hospital-management-software-in-bangladesh': '/best-hospital-management-software-in-bangladesh/index.html',
+        '/10-best-hotel-management-software-in-bangladesh': '/best-hotel-management-software-in-bangladesh/index.html',
+        '/hotel-management-software-in-bangladesh': '/best-hotel-management-software-in-bangladesh/index.html',
+        '/10-best-school-management-software-in-bangladesh': '/best-school-management-software-in-bangladesh/index.html',
+        '/school-management-software-in-bangladesh': '/best-school-management-software-in-bangladesh/index.html',
+        '/10-best-inventory-management-software-in-bangladesh': '/best-inventory-management-software-in-bangladesh/index.html',
+        '/inventory-management-software-in-bangladesh': '/best-inventory-management-software-in-bangladesh/index.html',
+      };
+
+      server.middlewares.use((req, res, next) => {
+        if (req.method !== 'GET' || !req.url) return next();
+        const rawPath = req.url.split('?')[0].split('#')[0];
+        if (rawPath.includes('.')) return next();
+
+        const cleanNoSlash = rawPath.replace(/\/+$/, '') || '/';
+        if (cleanNoSlash === '/') return next();
+
+        if (aliasMap[cleanNoSlash]) {
+          const targetFile = path.join(distDir, aliasMap[cleanNoSlash].replace(/^\//, ''));
+          if (fs.existsSync(targetFile)) {
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.end(fs.readFileSync(targetFile, 'utf8'));
+            return;
+          }
+        }
+
+        const effectiveSlug = cleanNoSlash.startsWith('/tools/')
+          ? cleanNoSlash.replace(/^\/tools\//, '/')
+          : cleanNoSlash;
+        const candidateHtml = path.join(distDir, effectiveSlug.replace(/^\//, ''), 'index.html');
+        if (fs.existsSync(candidateHtml)) {
+          return next();
+        }
+
+        const notFoundFile = path.join(distDir, '404.html');
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(fs.existsSync(notFoundFile) ? fs.readFileSync(notFoundFile, 'utf8') : '404 Not Found');
+      });
     },
   };
 }

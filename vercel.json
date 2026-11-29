@@ -1,8 +1,29 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": true,
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/consulting-preview/", "destination": "/index.html" },
+    { "source": "/seo-home/", "destination": "/index.html" },
+    { "source": "/seo-legacy-homepage/", "destination": "/index.html" },
+    { "source": "/what-is-a-single-page-application-spa/", "destination": "/what-is-a-single-page-application/index.html" },
+    { "source": "/single-page-application/", "destination": "/what-is-a-single-page-application/index.html" },
+    { "source": "/spa/", "destination": "/what-is-a-single-page-application/index.html" },
+    { "source": "/10-best-erp-software-in-bangladesh/", "destination": "/best-erp-software-in-bangladesh/index.html" },
+    { "source": "/erp-software-in-bangladesh/", "destination": "/best-erp-software-in-bangladesh/index.html" },
+    { "source": "/10-best-pos-software-in-bangladesh/", "destination": "/best-pos-software-in-bangladesh/index.html" },
+    { "source": "/pos-software-in-bangladesh/", "destination": "/best-pos-software-in-bangladesh/index.html" },
+    { "source": "/10-best-hr-software-in-bangladesh/", "destination": "/best-hr-software-in-bangladesh/index.html" },
+    { "source": "/hr-software-in-bangladesh/", "destination": "/best-hr-software-in-bangladesh/index.html" },
+    { "source": "/10-best-pharmacy-management-software-in-bangladesh/", "destination": "/best-pharmacy-management-software-in-bangladesh/index.html" },
+    { "source": "/pharmacy-management-software-in-bangladesh/", "destination": "/best-pharmacy-management-software-in-bangladesh/index.html" },
+    { "source": "/10-best-hospital-management-software-in-bangladesh/", "destination": "/best-hospital-management-software-in-bangladesh/index.html" },
+    { "source": "/hospital-management-software-in-bangladesh/", "destination": "/best-hospital-management-software-in-bangladesh/index.html" },
+    { "source": "/10-best-hotel-management-software-in-bangladesh/", "destination": "/best-hotel-management-software-in-bangladesh/index.html" },
+    { "source": "/hotel-management-software-in-bangladesh/", "destination": "/best-hotel-management-software-in-bangladesh/index.html" },
+    { "source": "/10-best-school-management-software-in-bangladesh/", "destination": "/best-school-management-software-in-bangladesh/index.html" },
+    { "source": "/school-management-software-in-bangladesh/", "destination": "/best-school-management-software-in-bangladesh/index.html" },
+    { "source": "/10-best-inventory-management-software-in-bangladesh/", "destination": "/best-inventory-management-software-in-bangladesh/index.html" },
+    { "source": "/inventory-management-software-in-bangladesh/", "destination": "/best-inventory-management-software-in-bangladesh/index.html" },
+    { "source": "/tools/:slug/", "destination": "/:slug/index.html" }
   ]
 }

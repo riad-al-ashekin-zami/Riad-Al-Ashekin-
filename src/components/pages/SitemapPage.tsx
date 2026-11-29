@@ -46,8 +46,9 @@ const CATEGORY_NAMES: Record<string, string> = {
   rankings: 'Rankings',
   services: 'Services',
   'about-contact': 'Company & About',
-  legal: 'Legal & Policies',
-  categories: 'Taxonomies'
+  categories: 'Taxonomies',
+  downloads: 'Downloads & Resources',
+  legal: 'Legal & Policies'
 };
 
 export function SitemapPage({ onNavigate }: Props) {
@@ -57,7 +58,7 @@ export function SitemapPage({ onNavigate }: Props) {
   const [copiedXml, setCopiedXml] = useState(false);
 
   const DOMAIN = 'https://riadalashekin.com';
-  const TODAY = '2026-09-26';
+  const TODAY = useMemo(() => new Date().toISOString().split('T')[0], []);
 
   // Build the complete list of sitemap items
   const sitemapItems: SitemapItem[] = useMemo(() => {
@@ -114,6 +115,9 @@ export function SitemapPage({ onNavigate }: Props) {
       } else if (page.category === 'services' || page.category === 'about-contact') {
         priority = '0.8';
         changefreq = 'monthly';
+      } else if (page.category === 'categories' || page.category === 'downloads') {
+        priority = '0.6';
+        changefreq = 'monthly';
       } else if (page.category === 'legal') {
         priority = '0.4';
         changefreq = 'yearly';
@@ -162,6 +166,8 @@ export function SitemapPage({ onNavigate }: Props) {
     });
     return counts;
   }, [sitemapItems]);
+
+  const imageCount = useMemo(() => sitemapItems.filter(item => item.hasImage).length, [sitemapItems]);
 
   return (
     <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -263,14 +269,14 @@ export function SitemapPage({ onNavigate }: Props) {
           </div>
 
           <div className="p-3.5 bg-brand-50 rounded-2xl border border-brand-100">
-            <span className="text-[11px] font-bold text-brand-500 uppercase tracking-wider block">Articles & Guides</span>
-            <span className="text-xl sm:text-2xl font-bold text-brand-950 mt-1 block">{countsByCategory['guides'] || 0}</span>
-            <span className="text-[11px] text-accent-700 font-medium">With Featured SVGs</span>
+            <span className="text-[11px] font-bold text-brand-500 uppercase tracking-wider block">Guides &amp; Rankings</span>
+            <span className="text-xl sm:text-2xl font-bold text-brand-950 mt-1 block">{(countsByCategory['guides'] || 0) + (countsByCategory['rankings'] || 0)}</span>
+            <span className="text-[11px] text-accent-700 font-medium">Blog &amp; Editorial Pages</span>
           </div>
 
           <div className="p-3.5 bg-brand-50 rounded-2xl border border-brand-100">
             <span className="text-[11px] font-bold text-brand-500 uppercase tracking-wider block">Google Images</span>
-            <span className="text-xl sm:text-2xl font-bold text-brand-950 mt-1 block">Indexed</span>
+            <span className="text-xl sm:text-2xl font-bold text-brand-950 mt-1 block">{imageCount}</span>
             <span className="text-[11px] text-emerald-700 font-medium">&lt;image:image&gt; Tags</span>
           </div>
         </div>
@@ -336,8 +342,10 @@ export function SitemapPage({ onNavigate }: Props) {
             { id: 'rankings', label: 'Rankings' },
             { id: 'services', label: 'Services' },
             { id: 'about-contact', label: 'Company & About' },
+            { id: 'categories', label: 'Taxonomies' },
+            { id: 'downloads', label: 'Downloads' },
             { id: 'legal', label: 'Legal & Policies' }
-          ].map(tab => (
+          ].filter(tab => tab.id === 'all' || (countsByCategory[tab.id] || 0) > 0).map(tab => (
             <button
               key={tab.id}
               onClick={() => setSelectedCategory(tab.id)}

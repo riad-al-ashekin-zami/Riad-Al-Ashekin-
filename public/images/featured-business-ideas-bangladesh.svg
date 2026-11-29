@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="bi-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e1a" />
+      <stop offset="50%" stop-color="#181934" />
+      <stop offset="100%" stop-color="#0b1224" />
+    </linearGradient>
+    <linearGradient id="bi-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e2246" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0f132c" stop-opacity="0.98" />
+    </linearGradient>
+    <pattern id="bi-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#37306b" stroke-width="0.8" stroke-opacity="0.32" />
+    </pattern>
+    <filter id="bi-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="36" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bi-bg)" />
+  <rect width="1200" height="630" fill="url(#bi-grid)" />
+
+  <circle cx="190" cy="150" r="185" fill="#f59e0b" opacity="0.20" filter="url(#bi-glow)" />
+  <circle cx="1020" cy="390" r="215" fill="#10b981" opacity="0.16" filter="url(#bi-glow)" />
+  <circle cx="620" cy="235" r="220" fill="#6366f1" opacity="0.14" filter="url(#bi-glow)" />
+
+  <g transform="translate(80, 56)">
+    <rect x="0" y="0" width="415" height="34" rx="17" fill="#231c3d" stroke="#fbbf24" stroke-width="1.2" />
+    <circle cx="18" cy="17" r="4.5" fill="#fbbf24" />
+    <text x="32" y="22" fill="#fde68a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.5">ENTREPRENEURSHIP &amp; STRATEGY • NOVEMBER 2026</text>
+  </g>
+
+  <g transform="translate(80, 132)">
+    <text x="0" y="0" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="42" font-weight="900" letter-spacing="-0.8">Best Business Ideas in Bangladesh</text>
+    <text x="0" y="42" fill="#fcd34d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="600">18 Practical Models Across Capital Tiers, Local Operations &amp; Licensing Basics</text>
+  </g>
+
+  <!-- Left Card: 4 Venture Categories -->
+  <g transform="translate(80, 222)">
+    <rect width="520" height="318" rx="20" fill="url(#bi-card)" stroke="#3b3c75" stroke-width="1.2" />
+    <g transform="translate(24, 20)">
+      <rect width="265" height="26" rx="13" fill="#252554" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="14" cy="13" r="4" fill="#fbbf24" />
+      <text x="26" y="17" fill="#fef3c7" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1">18 MODELS ACROSS 4 SECTORS</text>
+    </g>
+
+    <g transform="translate(24, 60)">
+      <g transform="translate(0, 0)">
+        <rect width="472" height="54" rx="10" fill="#171a3b" stroke="#2d3069" stroke-width="1" />
+        <circle cx="18" cy="27" r="5" fill="#fbbf24" />
+        <text x="34" y="23" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">Low-Investment Ideas (From BDT 10,000)</text>
+        <text x="34" y="40" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">F-Commerce reselling, cloud kitchens, tutoring &amp; device repair</text>
+      </g>
+
+      <g transform="translate(0, 62)">
+        <rect width="472" height="54" rx="10" fill="#171a3b" stroke="#2d3069" stroke-width="1" />
+        <circle cx="18" cy="27" r="5" fill="#38bdf8" />
+        <text x="34" y="23" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">Online &amp; Digital Ventures (From BDT 5,000)</text>
+        <text x="34" y="40" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">B2B digital services, niche brands, micro-SaaS &amp; workshops</text>
+      </g>
+
+      <g transform="translate(0, 124)">
+        <rect width="472" height="54" rx="10" fill="#171a3b" stroke="#2d3069" stroke-width="1" />
+        <circle cx="18" cy="27" r="5" fill="#a78bfa" />
+        <text x="34" y="23" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">B2B &amp; Local Service Firms (Scope-Based)</text>
+        <text x="34" y="40" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Facility cleaning, pest control, corporate supplies &amp; local services</text>
+      </g>
+
+      <g transform="translate(0, 186)">
+        <rect width="472" height="54" rx="10" fill="#171a3b" stroke="#2d3069" stroke-width="1" />
+        <circle cx="18" cy="27" r="5" fill="#34d399" />
+        <text x="34" y="23" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">Manufacturing &amp; Agro (From BDT 30,000)</text>
+        <text x="34" y="40" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Regional farming, chilled dairy, packaging &amp; safe-food brands</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right Card: Execution & Compliance Checklist -->
+  <g transform="translate(630, 222)">
+    <rect width="490" height="318" rx="20" fill="url(#bi-card)" stroke="#3b3c75" stroke-width="1.2" />
+
+    <g transform="translate(24, 20)">
+      <text x="0" y="12" fill="#fef3c7" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800" letter-spacing="0.5">FOUNDER SETUP &amp; COMPLIANCE</text>
+      <text x="0" y="28" fill="#fbbf24" font-family="monospace" font-size="10">REGISTRATION, VALIDATION &amp; COST DISCIPLINE</text>
+    </g>
+
+    <g transform="translate(24, 58)">
+      <rect width="442" height="58" rx="10" fill="#171a3b" stroke="#2d3069" stroke-width="1" />
+      <rect x="12" y="13" width="32" height="32" rx="6" fill="#fbbf24" fill-opacity="0.16" stroke="#fbbf24" stroke-width="1" />
+      <text x="28" y="34" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="12" font-weight="bold">01</text>
+      <text x="56" y="25" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">Test Demand Before Lease Commitments</text>
+      <text x="56" y="43" fill="#fde68a" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Run small pilot batches &amp; keep a 3-month operating cash buffer</text>
+    </g>
+
+    <g transform="translate(24, 124)">
+      <rect width="442" height="58" rx="10" fill="#171a3b" stroke="#2d3069" stroke-width="1" />
+      <rect x="12" y="13" width="32" height="32" rx="6" fill="#34d399" fill-opacity="0.16" stroke="#34d399" stroke-width="1" />
+      <text x="28" y="34" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="12" font-weight="bold">02</text>
+      <text x="56" y="25" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">e-TIN &amp; Municipal Trade License</text>
+      <text x="56" y="43" fill="#fde68a" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Apply free for e-TIN &amp; register via City Corp / etradelicense.gov.bd</text>
+    </g>
+
+    <g transform="translate(24, 190)">
+      <rect width="442" height="58" rx="10" fill="#171a3b" stroke="#2d3069" stroke-width="1" />
+      <rect x="12" y="13" width="32" height="32" rx="6" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="1" />
+      <text x="28" y="34" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">03</text>
+      <text x="56" y="25" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="700">Digital Business Identity (DBID)</text>
+      <text x="56" y="43" fill="#fde68a" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Free registration at dbid.gov.bd for Facebook &amp; online stores</text>
+    </g>
+
+    <g transform="translate(24, 258)">
+      <rect width="442" height="44" rx="10" fill="#121432" stroke="#2b2e63" stroke-width="1" />
+      <text x="14" y="18" fill="#fbbf24" font-family="monospace" font-size="10" font-weight="bold">DHAKA &amp; DISTRICT SCOPE:</text>
+      <text x="14" y="34" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Realistic cost drivers • Courier COD readiness • VAT &amp; bank setup</text>
+    </g>
+  </g>
+
+  <g transform="translate(80, 564)">
+    <rect width="1040" height="38" rx="10" fill="#121432" stroke="#3b3c75" stroke-width="1" />
+    <text x="24" y="24" fill="#fbbf24" font-family="monospace" font-size="11" font-weight="bold">18 PRACTICAL BUSINESS MODELS</text>
+    <text x="240" y="24" fill="#fef3c7" font-family="monospace" font-size="11">• Solo, Digital, Service &amp; Agro Paths • Riad Al Ashekin Advisory</text>
+    <text x="900" y="24" fill="#fcd34d" font-family="monospace" font-size="11" font-weight="bold">NOVEMBER 2026</text>
+  </g>
+</svg>

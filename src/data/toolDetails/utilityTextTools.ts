@@ -172,14 +172,14 @@ export const utilityTextTools: ToolRegistryItem[] = [
     ],
     relatedToolSlugs: ['sort-lines', 'comma-separator', 'remove-line-breaks'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Remove Duplicate Lines',
+      howToUseHeading: 'How to use this tool',
       howToUseSteps: [
         'Paste your list into the Input List textarea with one item on each line.',
         'Toggle the checkboxes above the editor for Case-sensitive matching, Trim spaces, Remove empty lines, and Keep first occurrence.',
         'Check the deduplicated lines in the Clean Output panel along with the Lines Before, Lines After, and Removed counters.',
         'Click Copy to save the unique lines to your clipboard, or Clear to empty the list.',
       ],
-      checksOrShowsHeading: 'What the Remove Duplicate Lines does',
+      checksOrShowsHeading: 'What this tool does',
       checksOrShowsIntro:
         'The tool compares every line in memory inside your browser and displays both the cleaned list and exact line statistics:',
       checksOrShowsPoints: [
@@ -283,14 +283,14 @@ export const utilityTextTools: ToolRegistryItem[] = [
     ],
     relatedToolSlugs: ['remove-duplicate-lines', 'comma-separator', 'reverse-text'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Sort Lines',
+      howToUseHeading: 'How to use this tool',
       howToUseSteps: [
         'Paste your list of items, keywords, or numbers into the Input Lines box with one entry on each line.',
         'Select one of the seven mode buttons above the editor: A to Z, Z to A, Numeric (Low–High), Numeric (High–Low), Shortest First, Longest First, or Random Shuffle.',
         'Toggle the Case-insensitive, Remove empty lines, or Remove duplicates checkboxes depending on how clean you want the final sorted list.',
         'Inspect the ordered list and line count in Sorted Output, then click Copy to copy the results or Clear to reset.',
       ],
-      checksOrShowsHeading: 'What the Sort Lines does',
+      checksOrShowsHeading: 'What this tool does',
       checksOrShowsIntro:
         'Sort Lines reorders multi-line text directly inside your browser using seven distinct sorting modes and optional pre-sort cleanup filters without sending data to any server:',
       checksOrShowsPoints: [
@@ -394,14 +394,14 @@ export const utilityTextTools: ToolRegistryItem[] = [
     ],
     relatedToolSlugs: ['remove-extra-spaces', 'comma-separator', 'find-and-replace-text'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Remove Line Breaks',
+      howToUseHeading: 'How to use this tool',
       howToUseSteps: [
         'Paste your multi-line text or PDF excerpt into the Input Text textarea.',
         'Pick one of three modes: Remove All Line Breaks, Keep Paragraph Breaks, or Replace with Custom Separator.',
         'When using a custom separator, type your delimiter or click one of the Space, Comma, or Comma+Space quick buttons.',
         'Click Copy below the Result box to copy the formatted text.',
       ],
-      checksOrShowsHeading: 'What the Remove Line Breaks does',
+      checksOrShowsHeading: 'What this tool does',
       checksOrShowsIntro:
         'The tool normalizes line endings locally in your browser and provides three distinct ways to rejoin wrapped lines:',
       checksOrShowsPoints: [
@@ -504,14 +504,14 @@ export const utilityTextTools: ToolRegistryItem[] = [
     ],
     relatedToolSlugs: ['remove-line-breaks', 'case-converter', 'html-cleaner'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Remove Extra Spaces',
+      howToUseHeading: 'How to use this tool',
       howToUseSteps: [
         'Paste your messy text containing extra spaces, tabs, non-breaking spaces, or blank rows into the Input Text box.',
         'Check or uncheck the six whitespace controls above the editor to choose exactly which space patterns to strip or collapse.',
         'Watch the Cleaned Output panel update in real time alongside the green counter showing how many characters were removed.',
         'Click Copy to copy the cleaned result to your clipboard, or click Clear to empty the editor and start over.',
       ],
-      checksOrShowsHeading: 'What the Remove Extra Spaces does',
+      checksOrShowsHeading: 'What this tool does',
       checksOrShowsIntro:
         'Each toggle normalizes line endings and cleans a specific whitespace pattern strictly inside your browser without uploading text:',
       checksOrShowsPoints: [
@@ -615,14 +615,14 @@ export const utilityTextTools: ToolRegistryItem[] = [
     ],
     relatedToolSlugs: ['regex-tester', 'case-converter', 'remove-extra-spaces'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Find and Replace Text',
+      howToUseHeading: 'How to use this tool',
       howToUseSteps: [
         'Enter the term or pattern you want to find in the Find field and the new text in Replace With.',
         'Paste or type your content into the Source Text box on the left.',
         'Enable Case-sensitive, Whole word, or Use regular expression checkboxes to control how matches are selected.',
         'Check the Matches replaced counter and Updated Text box on the right, then click Copy to copy your updated text.',
       ],
-      checksOrShowsHeading: 'What the Find and Replace Text does',
+      checksOrShowsHeading: 'What this tool does',
       checksOrShowsIntro:
         'Find and Replace Text performs live global replacements inside your browser and protects you from accidental partial matches or invalid regex syntax:',
       checksOrShowsPoints: [
@@ -726,14 +726,14 @@ export const utilityTextTools: ToolRegistryItem[] = [
     ],
     relatedToolSlugs: ['sort-lines', 'case-converter', 'text-to-binary'],
     belowSectionGuide: {
-      howToUseHeading: 'How to use the Reverse Text',
+      howToUseHeading: 'How to use this tool',
       howToUseSteps: [
         'Paste or type your sentence, paragraph, or multi-line list into the Input Text field on the left.',
         'Select one of the four reversal buttons along the top: Reverse Characters, Reverse Word Order, Reverse Line Order, or Reverse Each Word.',
         'Check the Reversed Output box on the right as every edit updates the flipped text immediately.',
         'Click Copy to save the reversed string to your clipboard, or click Clear to reset both boxes.',
       ],
-      checksOrShowsHeading: 'What the Reverse Text does',
+      checksOrShowsHeading: 'What this tool does',
       checksOrShowsIntro:
         'Reverse Text transforms your string locally in browser memory across four dedicated reversal modes suited for lists, debugging, and puzzles:',
       checksOrShowsPoints: [
