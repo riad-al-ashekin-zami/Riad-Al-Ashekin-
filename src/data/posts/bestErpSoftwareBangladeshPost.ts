@@ -952,7 +952,7 @@ Choose according to operational complexity:
 * **Small trading company:** Prioritize accounting, inventory, purchase, sales, and receivables.  
 * **Distributor:** Prioritize warehouses, dealer management, sales orders, procurement, customer credit, and delivery.  
 * **Manufacturer:** Prioritize BOM, MRP, work orders, costing, inventory, quality, and maintenance.  
-* **Garment/RMG factory:** Prioritize merchandising, fabric, accessories, production, IE, commercial, payroll, compliance, and shipment.  
+* **Garment/RMG factory:** Prioritize merchandising, fabric, accessories, production, IE, commercial, payroll, compliance, and shipment—see our [garments and textile companies in Bangladesh](/garments-and-textile-companies-in-bangladesh/) guide and dedicated factory shift systems in [best HR software in Bangladesh](/best-hr-software-in-bangladesh/).  
 * **Textile manufacturer:** Prioritize yarn, knitting, dyeing, finishing, production planning, quality, and roll-level inventory.  
 * **Corporate group:** Prioritize multi-company finance, consolidation, HR, procurement, approvals, audit logs, and BI.  
 * **International company:** Prioritize multi-currency, multi-country finance, consolidation, localization, integrations, and enterprise support.

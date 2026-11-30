@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="stv-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <linearGradient id="stv-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#stv-bg)"/>
+  <!-- Graduation cap & visa stamp graphic -->
+  <g transform="translate(790, 150)">
+    <rect x="0" y="0" width="320" height="330" rx="24" fill="#0b1329" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="2"/>
+    <polygon points="160,65 270,115 160,165 50,115" fill="#1e3a8a" stroke="#60a5fa" stroke-width="3"/>
+    <path d="M95 138 V192 C95 212 125 228 160 228 C195 228 225 212 225 192 V138" fill="none" stroke="#34d399" stroke-width="4"/>
+    <line x1="255" y1="122" x2="255" y2="195" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="255" cy="198" r="6" fill="#fbbf24"/>
+    <rect x="44" y="254" width="232" height="44" rx="10" fill="#132245" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="160" y="281" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#34d399">CAS • PAL • CoE • I-20 • VFS</text>
+  </g>
+  <rect x="84" y="138" width="278" height="36" rx="18" fill="#60a5fa" fill-opacity="0.14" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="223" y="161" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#60a5fa" letter-spacing="1.8">STUDY ABROAD VERIFICATION</text>
+  <text x="84" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#f8fafc">Student Visa &amp; Education</text>
+  <text x="84" y="304" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="url(#stv-accent)">Consultancies in Bangladesh</text>
+  <text x="84" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#cbd5e1">British Council, IDP &amp; VFS Global vs. Commercial Agents</text>
+  <text x="84" y="398" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#cbd5e1">for UK, Canada, Australia, US &amp; Italy Admissions</text>
+  <rect x="84" y="448" width="96" height="5" rx="2.5" fill="url(#stv-accent)"/>
+  <text x="84" y="510" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#94a3b8">riadalashekin.com • 2026 Admissions &amp; Anti-Fraud Guide</text>
+</svg>

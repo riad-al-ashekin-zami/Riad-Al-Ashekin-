@@ -309,7 +309,7 @@ Bangladesh Bank strongly encourages paperless wage disbursements to ensure worke
 
 ## **How to Choose the Right HR Software in Bangladesh: Step-by-Step Buyer's Guide**
 
-To ensure your investment delivers sustained operational productivity rather than organizational headaches, follow this structured evaluation process:
+To ensure your investment delivers sustained operational productivity rather than organizational headaches, follow this structured evaluation process (and if your HR team is actively scaling headcount alongside upgrading HR tech, compare domestic headhunters and compliance agencies in our [top recruitment agencies in Bangladesh](/top-recruitment-agencies-in-bangladesh/) guide):
 
 ### **Step 1: Define Your Workforce Archetype**
 
@@ -365,18 +365,43 @@ Top-tier HR platforms (such as PrideHR, PiHR, and AccordHRM) feature automated t
 
 Garment (RMG) and textile factories operate under unique logistical and legal constraints. They employ thousands of workers simultaneously, utilize continuous multi-shift rotations, and must comply strictly with BGMEA, ILO, and international buyer code-of-conduct audits. Specialized factory HR software (such as LinesPay, SystechiHR, and Jibika Plexus) enforces statutory overtime caps, automates piece-rate wages, calculates maternity benefits under Section 46 of the Labour Act, and produces audit-ready Bengali payslips and job cards.
 
+### **Which companies develop HR and payroll software in Bangladesh?**
+
+Leading Bangladeshi software companies offering dedicated HR and payroll platforms include Pridesys IT Ltd. (PrideHR), Cloud SME Innovators (PiHR), Southtech Group (AccordHRM), Systech Digital Limited (SystechiHR), Kona Software Lab (LinesPay), Smart Software Ltd. (Smart HRM), AIHR Technology (AIHR BD), NEOS Technology (NEOS HR), Jibika Software (Jibika Plexus), and Deen Software (DeenHR).
+
 ---
 
-## **Official Provider Websites**
+## **HR & Payroll Software Companies in Bangladesh: Vendor Ownership & Payroll Audit**
+
+For buyers evaluating **HR and payroll software companies in Bangladesh** (rather than standalone attendance tools), compare the corporate software vendor behind each platform across **Bangladesh Labour Act 2006 (as amended)** overtime/leave rules, **NBR Income Tax Act 2023** monthly TDS withholding, and disbursement rails (*verified against public vendor disclosures as of November 2026*):
+
+| Software Company (Vendor) | Payroll Product | Corporate Tier & Audit Focus | Payroll, Tax & Disbursement Readiness |
+| :--- | :--- | :--- | :--- |
+| **Pridesys IT Ltd.** | **PrideHR** | Enterprise groups & manufacturing conglomerates (CMMI Level 3) | NBR Income Tax Act 2023 slabs, Rule 108/108A, PF trust accounting & EFTN bank advice |
+| **PiHR (Cloud SME Innovators)** | **PiHR** | Cloud SaaS for SMEs, startups & corporate offices | Automated monthly payroll, bank transfer files (City, BRAC, EBL) & ESS payslips |
+| **Southtech Group / AccordHRM** | **AccordHRM** | Financial institutions, MNCs & nationwide NGOs (CMMI Level 5) | Bilingual Bangla/English payroll, actuarial gratuity, PF loans & enterprise RBAC |
+| **Systech Digital Limited** | **SystechiHR** | RMG, textiles & multi-shift factories | Piece-rate + fixed staff payroll, statutory OT (Basic / 208 × 2) & buyer audits |
+| **Kona Software Lab / LinesPay** | **LinesPay** | Large garment export houses & composite mills | Bulk multi-thousand worker payroll, bKash/Nagad/Rocket API & WPPF tracking |
+| **Smart Software Ltd.** | **Smart HRM** | Commercial offices, trading & logistics SMEs | Flexible salary structure builder, loan/advance deductions & bank sheets |
+| **AIHR Technology** | **AIHR BD** | Tech teams, e-commerce & distributed field staff | Direct bKash/Nagad payroll API disbursement, TDS certificates & mobile ESS |
+| **NEOS / NeosCoder** | **NEOS HRIS & ERP** | Heavy manufacturing, pharma & industrial plants | Shop-floor labor cost allocation to COGS, PF/gratuity GL & on-premise security |
+| **Jibika Software (Jibika Int.)** | **Jibika Plexus** | Knitwear, woven RMG & leather exporters | High-speed gate-rush sync, BGMEA/ILO audit packs, Bangla job cards & MFS payout |
+| **DEEN ERP / Deen Software** | **DeenHR** | Retail chains, hospitality & mid-sized firms | Monthly salary/advance sheets, festival bonus runs & bank advice letters |
+
+*Statutory & source note:* Always test live calculations against current **National Board of Revenue (NBR)** Finance Act tax brackets, **Bangladesh Labour Act 2006** overtime (Basic / 208 × 2), maternity (Section 46), and leave (Sections 115–117) rules before final sign-off. Also benchmark employer hiring workflows in our [top recruitment agencies in Bangladesh](/top-recruitment-agencies-in-bangladesh/) guide and wider engineering houses in our [best software companies in Bangladesh](/best-software-companies-in-bangladesh/) review.
+
+---
+
+## **Official Provider Websites (Verified November 2026)**
 
 * **PrideHR:** [pridesys.com](https://pridesys.com/) (Pridesys IT Ltd.)  
-* **PiHR:** [pihr.xyz](https://pihr.xyz/) (PiHR Cloud)  
-* **AccordHRM:** [southtechgroup.com](https://southtechgroup.com/) (Southtech Group)  
+* **PiHR:** [mypihr.com](https://mypihr.com/) (PiHR Cloud HRMS)  
+* **AccordHRM:** [accordhrm.com](https://accordhrm.com/) / [southtechgroup.com](https://southtechgroup.com/) (Southtech Group)  
 * **SystechiHR:** [systechdigital.com](https://systechdigital.com/) (Systech Digital Limited)  
 * **LinesPay:** [linespay.com](https://linespay.com/) (LinesPay)  
 * **Smart HRM:** [smartsoftware.com.bd](https://smartsoftware.com.bd/) (Smart Software Ltd.)  
 * **AIHR BD:** [aihrbd.com](https://aihrbd.com/) (AIHR BD)  
-* **NEOS Technology:** [neostechnology.com](https://neostechnology.com/) (NEOS Technology)  
-* **Jibika Plexus:** [jibikaplexus.com](https://jibikaplexus.com/) (Jibika Software)  
-* **Deen Software:** [deensoftware.com](https://deensoftware.com/) (Deen Software)
+* **NEOS HRIS:** [neoscoder.com](https://neoscoder.com/) / [neoashos.com](https://neoashos.com/)  
+* **Jibika Plexus:** [jibikaint.com](https://jibikaint.com/) (Jibika Plexus)  
+* **DeenHR:** [deenerp.com](https://deenerp.com/) (DEEN ERP / Deen Software)
 `;

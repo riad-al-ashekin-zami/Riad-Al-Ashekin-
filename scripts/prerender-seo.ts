@@ -103,11 +103,43 @@ function getSubpageShell(title: string, description: string, relatedSlugs?: stri
   return `<div class="min-h-screen bg-brand-50 text-brand-950 flex flex-col font-sans">${PRERENDER_HEADER}<main class="flex-1 pt-28 pb-16"><div class="max-w-4xl mx-auto px-4 sm:px-6"><h1 class="text-3xl sm:text-4xl font-extrabold text-brand-950 tracking-tight mb-4">${escapeHtml(h1Text)}</h1><p class="text-base sm:text-lg text-brand-700 leading-relaxed">${escapeHtml(subText)}</p>${introHtml}${sectionsHtml}${relatedSection}</div></main></div>`;
 }
 
+function toIsoDate(label?: string): string {
+  if (!label) return '2026-11-30';
+  const months: Record<string, string> = {
+    january: '01', february: '02', march: '03', april: '04',
+    may: '05', june: '06', july: '07', august: '08',
+    september: '09', october: '10', november: '11', december: '12'
+  };
+  const parts = label.trim().toLowerCase().split(/\s+/);
+  if (parts.length === 2 && months[parts[0]] && /^\d{4}$/.test(parts[1])) {
+    const day = parts[0] === 'november' && parts[1] === '2026' ? '30' : '15';
+    return `${parts[1]}-${months[parts[0]]}-${day}`;
+  }
+  return '2026-11-30';
+}
+
 function getMarkdownBlogShell(page: PageData): string {
   let rendered = marked.parse(page.markdownContent || '', { gfm: true, breaks: false }) as string;
   rendered = rendered.replace(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi, '<h2$1>$2</h2>');
   const introBlock = page.intro ? `<p class="text-base sm:text-lg text-brand-800 leading-relaxed">${escapeHtml(page.intro)}</p>` : '';
-  return `<div class="min-h-screen bg-[#f9f8fc] text-brand-950 flex flex-col font-sans">${PRERENDER_HEADER}<main class="flex-1 pt-28 pb-16"><article class="max-w-4xl mx-auto px-4 sm:px-6 bg-white rounded-3xl border border-brand-200 p-6 sm:p-10 space-y-6"><h1 class="text-3xl sm:text-4xl font-extrabold text-brand-950 tracking-tight">${escapeHtml(page.headline)}</h1>${introBlock}${rendered}</article></main></div>`;
+  const subtitleBlock = page.subtitle ? `<p class="text-base sm:text-lg text-brand-700 leading-relaxed">${escapeHtml(page.subtitle)}</p>` : '';
+  const metaStrip = `<div class="flex flex-wrap items-center gap-3 text-xs text-brand-600 font-medium"><span>By <strong class="text-brand-950">Riad Al Ashekin</strong></span>${page.lastUpdated ? `<span>Updated ${escapeHtml(page.lastUpdated)}</span>` : ''}${page.readingTime ? `<span>${escapeHtml(page.readingTime)}</span>` : ''}</div>`;
+  const featuredFigure = page.featuredImage
+    ? `<figure class="my-4"><img src="${escapeHtml(page.featuredImage)}" alt="${escapeHtml(page.featuredImageAlt || page.headline)}" width="1200" height="630" class="w-full h-auto rounded-2xl border border-brand-200" />${page.featuredImageCaption ? `<figcaption class="text-xs text-brand-500 mt-2">${escapeHtml(page.featuredImageCaption)}</figcaption>` : ''}</figure>`
+    : '';
+  const relatedLinksHtml = (page.relatedSlugs || [])
+    .map(rs => {
+      const rp = getPageBySlug(rs);
+      if (!rp) return '';
+      const href = rp.slug.endsWith('/') || rp.slug.includes('.') ? rp.slug : `${rp.slug}/`;
+      return `<li class="p-4 bg-brand-50/60 rounded-xl border border-brand-200"><a href="${escapeHtml(href)}" class="font-bold text-sm text-brand-950 hover:text-accent-700 no-underline">${escapeHtml(rp.headline || rp.title || href)}</a></li>`;
+    })
+    .filter(Boolean)
+    .join('');
+  const relatedBlock = relatedLinksHtml
+    ? `<section class="mt-8 pt-6 border-t border-brand-200"><h2 class="text-lg font-bold text-brand-950 mb-3">Related Guides &amp; Resources</h2><ul class="grid grid-cols-1 sm:grid-cols-3 gap-3 list-none p-0 m-0">${relatedLinksHtml}</ul></section>`
+    : '';
+  return `<div class="min-h-screen bg-[#f9f8fc] text-brand-950 flex flex-col font-sans">${PRERENDER_HEADER}<main class="flex-1 pt-28 pb-16"><article class="max-w-4xl mx-auto px-4 sm:px-6 bg-white rounded-3xl border border-brand-200 p-6 sm:p-10 space-y-6"><nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-brand-500"><a href="/" class="hover:text-brand-950 no-underline">Home</a><span>/</span><a href="/blog/" class="hover:text-brand-950 no-underline">Blog</a><span>/</span><span class="text-brand-900 font-semibold">${escapeHtml(page.headline)}</span></nav><header class="space-y-3"><h1 class="text-3xl sm:text-4xl font-extrabold text-brand-950 tracking-tight">${escapeHtml(page.headline)}</h1>${subtitleBlock}${metaStrip}</header>${featuredFigure}${introBlock}${rendered}${relatedBlock}</article></main></div>`;
 }
 
 function getSeoToolsHubShell(): string {
@@ -319,6 +351,50 @@ function generateHtmlForPage(slug: string, title: string, description: string, c
     );
   } else if (page?.markdownContent) {
     html = html.replace('<div id="root"></div>', `<div id="root">${getMarkdownBlogShell(page)}</div>`);
+    const isoDate = toIsoDate(page.lastUpdated);
+    const fullImg = imageUrl
+      ? (imageUrl.startsWith('http') ? imageUrl : `${DOMAIN}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`)
+      : `${DOMAIN}/og-image.jpg`;
+    const articleSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: page.headline || title,
+      description: description,
+      image: fullImg,
+      url: canonicalUrl,
+      datePublished: isoDate,
+      dateModified: isoDate,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl
+      },
+      author: {
+        '@type': 'Person',
+        name: 'Riad Al Ashekin',
+        url: `${DOMAIN}/about-me/`
+      },
+      publisher: {
+        '@type': 'Person',
+        name: 'Riad Al Ashekin',
+        url: DOMAIN
+      }
+    };
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${DOMAIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${DOMAIN}/blog/` },
+        { '@type': 'ListItem', position: 3, name: page.headline || title, item: canonicalUrl }
+      ]
+    };
+    const safeArticleJson = JSON.stringify(articleSchema).replace(/</g, '\\u003c');
+    const safeBreadcrumbJson = JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c');
+    html = html.replace(
+      '</head>',
+      `  <script type="application/ld+json" data-prerender-article-schema="true">${safeArticleJson}</script>\n  <script type="application/ld+json" data-prerender-breadcrumb-schema="true">${safeBreadcrumbJson}</script>\n</head>`
+    );
+
     if (page.faqs && page.faqs.length > 0) {
       const faqSchema = {
         '@context': 'https://schema.org',

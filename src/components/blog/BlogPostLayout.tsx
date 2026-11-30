@@ -59,31 +59,86 @@ export function BlogPostLayout({ page, onNavigate }: Props) {
   const [aiSummaryModal, setAiSummaryModal] = useState<string | null>(null);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
 
-  // Inject matching FAQPage JSON-LD on blog posts that supply faqs
+  // Inject matching BlogPosting, BreadcrumbList, and FAQPage JSON-LD on blog posts
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    document.querySelectorAll('script[data-blog-faq-schema="true"]').forEach(el => el.remove());
-    if (!page.faqs || page.faqs.length === 0) return;
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.setAttribute('data-blog-faq-schema', 'true');
-    script.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: page.faqs.map(faq => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
-    document.head.appendChild(script);
-    return () => {
-      document.querySelectorAll('script[data-blog-faq-schema="true"]').forEach(el => el.remove());
+    document.querySelectorAll('script[data-blog-faq-schema="true"], script[data-blog-article-schema="true"], script[data-blog-breadcrumb-schema="true"]').forEach(el => el.remove());
+
+    const domain = 'https://riadalashekin.com';
+    const canonical = page.canonicalUrl || `${domain}${page.slug.endsWith('/') ? page.slug : `${page.slug}/`}`;
+    const fullImg = page.featuredImage
+      ? (page.featuredImage.startsWith('http') ? page.featuredImage : `${domain}${page.featuredImage.startsWith('/') ? '' : '/'}${page.featuredImage}`)
+      : `${domain}/og-image.jpg`;
+
+    const months: Record<string, string> = {
+      january: '01', february: '02', march: '03', april: '04',
+      may: '05', june: '06', july: '07', august: '08',
+      september: '09', october: '10', november: '11', december: '12'
     };
-  }, [page.slug, page.faqs]);
+    let isoDate = '2026-11-30';
+    if (page.lastUpdated) {
+      const parts = page.lastUpdated.trim().toLowerCase().split(/\s+/);
+      if (parts.length === 2 && months[parts[0]] && /^\d{4}$/.test(parts[1])) {
+        const day = parts[0] === 'november' && parts[1] === '2026' ? '30' : '15';
+        isoDate = `${parts[1]}-${months[parts[0]]}-${day}`;
+      }
+    }
+
+    const articleScript = document.createElement('script');
+    articleScript.type = 'application/ld+json';
+    articleScript.setAttribute('data-blog-article-schema', 'true');
+    articleScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: page.headline || page.title,
+      description: page.metaDescription || page.subtitle || '',
+      image: fullImg,
+      url: canonical,
+      datePublished: isoDate,
+      dateModified: isoDate,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      author: { '@type': 'Person', name: SITE_AUTHOR.name, url: `${domain}/about-me/` },
+      publisher: { '@type': 'Person', name: SITE_AUTHOR.name, url: domain }
+    });
+    document.head.appendChild(articleScript);
+
+    const breadcrumbScript = document.createElement('script');
+    breadcrumbScript.type = 'application/ld+json';
+    breadcrumbScript.setAttribute('data-blog-breadcrumb-schema', 'true');
+    breadcrumbScript.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${domain}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${domain}/blog/` },
+        { '@type': 'ListItem', position: 3, name: page.headline || page.title, item: canonical }
+      ]
+    });
+    document.head.appendChild(breadcrumbScript);
+
+    if (page.faqs && page.faqs.length > 0) {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.setAttribute('data-blog-faq-schema', 'true');
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: page.faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+      document.head.appendChild(script);
+    }
+
+    return () => {
+      document.querySelectorAll('script[data-blog-faq-schema="true"], script[data-blog-article-schema="true"], script[data-blog-breadcrumb-schema="true"]').forEach(el => el.remove());
+    };
+  }, [page.slug, page.headline, page.title, page.metaDescription, page.subtitle, page.canonicalUrl, page.featuredImage, page.lastUpdated, page.faqs]);
 
   // Author Photo Management (supports instant real-time photo replacement)
   const { avatar: authorAvatar, updatePhoto, resetPhoto } = useAuthorPhoto();

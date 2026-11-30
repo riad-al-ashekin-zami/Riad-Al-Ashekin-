@@ -700,6 +700,46 @@ Grameenphone operates within an international ownership structure involving the 
 
 ---
 
+## **Foreign Companies in Bangladesh by Country of Origin**
+
+Job seekers, B2B suppliers, and investors also search specifically by investor nationality. Here is how major foreign corporations break down across Bangladesh's largest bilateral commercial partners:
+
+### **American Companies in Bangladesh**
+
+US-headquartered enterprises play an outsized role in energy, banking, technology licensing, and global apparel sourcing:
+
+* **Chevron Bangladesh:** The country's largest international natural gas producer, operating major gas fields in Bibiyana, Jalalabad, and Moulvibazar.
+* **Citibank N.A. (Citi):** Institutional corporate banking, treasury, and trade finance operations in Dhaka.
+* **Coca-Cola & PepsiCo Systems:** Operated through local bottling partners and franchise concentrate operations nationwide.
+* **Excelerate Energy, MetLife Bangladesh, Microsoft & Oracle:** Active across LNG regasification infrastructure, life insurance (MetLife), and enterprise software ecosystems.
+
+### **Chinese Companies in Bangladesh**
+
+Chinese corporations concentrate heavily in telecom infrastructure, power plants, bridges, rail, and industrial manufacturing:
+
+* **Huawei Technologies (Bangladesh) Ltd. & ZTE:** Core 4G/telecom network infrastructure, enterprise ICT, and smart-device partners for Bangladeshi mobile operators.
+* **Engineering & Infrastructure Contractors:** Major Chinese state-owned and engineering firms (such as China Railway, CSCEC, and Sinohydro) have executed landmark transport, tunnel, and power projects across Bangladesh.
+
+### **Indian Companies in Bangladesh**
+
+Indian multinational operations focus strongly on FMCG manufacturing, paints, automotive tires, banking, and consumer products:
+
+* **Marico Bangladesh:** Produces *Parachute Advansed* and personal-care lines across domestic factories.
+* **Dabur Bangladesh, Asian Paints Bangladesh & Godrej:** Active across consumer goods, coatings, and household products.
+* **CEAT, Ashok Leyland / Tata (via local assemblers/distributors) & State Bank of India:** Active in automotive mobility and commercial banking.
+
+### **Japanese Companies in Bangladesh**
+
+Japan's commercial presence spans automotive manufacturing, apparel accessories, industrial zones, and major infrastructure:
+
+* **Bangladesh Honda Private Limited (BHL):** Joint-venture motorcycle manufacturing and assembly operation with BSEC.
+* **YKK Bangladesh:** Global zipper and garment-fastener manufacturing serving Bangladesh's export apparel sector.
+* **Engineering, Power & Industrial Groups:** Firms including Sumitomo, Marubeni, and Nippon-affiliated infrastructure contractors participate actively in energy, metro/rail, and SEZ projects.
+
+For sector-specific depth beyond multinationals, compare our complete breakdown of domestic and foreign [FMCG companies in Bangladesh](/fmcg-companies-in-bangladesh/), major domestic conglomerates in our [largest companies in Bangladesh](/largest-companies-in-bangladesh/) overview, export manufacturers in [FDA-approved pharmaceutical companies in Bangladesh](/fda-approved-pharmaceutical-companies-in-bangladesh/), maritime carriers in [freight forwarding and shipping companies in Bangladesh](/freight-forwarding-and-shipping-companies-bangladesh/), as well as our salary-focused analysis of the [highest paying companies in Bangladesh](/highest-paying-companies-in-bangladesh/).
+
+---
+
 ## **Frequently Asked Questions**
 
 ### **What is a multinational company in Bangladesh?**
@@ -732,7 +772,7 @@ Use official company career pages, verified LinkedIn accounts, established job p
 
 ### **What salary does a multinational company pay in Bangladesh?**
 
-There is no standard MNC salary. Compensation depends on company, industry, role, experience and seniority.
+There is no standard MNC salary. Compensation depends on company, industry, role, experience and seniority. See our sector-by-sector breakdown of the [highest paying companies in Bangladesh](/highest-paying-companies-in-bangladesh/).
 
 ---
 

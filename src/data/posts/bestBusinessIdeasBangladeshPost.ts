@@ -188,7 +188,7 @@ Before opening a commercial bank account or scaling advertising in Bangladesh, h
 - **e-TIN (secure.incometax.gov.bd):** Free online registration through the National Board of Revenue using your NID; required for Trade Licenses, bank accounts, and vendor invoicing.
 - **Trade License (etradelicense.gov.bd or local municipality):** Mandatory for operating a shop, warehouse, office, or commercial enterprise. Required documents include NID, rental agreement or holding tax receipt, and passport photos; statutory schedule fees vary by business type plus 15% VAT.
 - **DBID (dbid.gov.bd):** Digital Business Identity Number administered free online via RJSC and the Ministry of Commerce, mandatory for Facebook shops and e-commerce businesses selling online.
-- **Private Limited / Partnership & BSTI:** Businesses raising outside equity register via RJSC, while packaged food, cosmetics, and beverage manufacturers must check BSTI certification rules before supermarket distribution.
+- **Private Limited / Partnership & BSTI:** Businesses raising outside equity incorporate via RJSC—follow our step-by-step [company registration in Bangladesh](/company-registration-in-bangladesh/) guide—while packaged food, cosmetics, and beverage manufacturers must check BSTI certification rules before supermarket distribution.
 
 ## How to choose the best business ideas in Bangladesh
 

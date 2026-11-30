@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="mob-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <linearGradient id="mob-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#mob-bg)"/>
+  <!-- Phone wireframe graphic -->
+  <g transform="translate(805, 95)">
+    <rect x="0" y="0" width="260" height="440" rx="34" fill="#0b1324" stroke="#34d399" stroke-width="3" stroke-opacity="0.7"/>
+    <rect x="90" y="18" width="80" height="10" rx="5" fill="#1e293b"/>
+    <rect x="22" y="48" width="216" height="96" rx="14" fill="#13223d" stroke="#38bdf8" stroke-opacity="0.35"/>
+    <rect x="38" y="68" width="110" height="14" rx="7" fill="#34d399"/>
+    <rect x="38" y="94" width="160" height="10" rx="5" fill="#64748b"/>
+    <rect x="38" y="114" width="120" height="10" rx="5" fill="#475569"/>
+    <rect x="22" y="164" width="100" height="108" rx="14" fill="#13223d" stroke="#34d399" stroke-opacity="0.3"/>
+    <rect x="138" y="164" width="100" height="108" rx="14" fill="#13223d" stroke="#38bdf8" stroke-opacity="0.3"/>
+    <rect x="22" y="292" width="216" height="84" rx="14" fill="#13223d"/>
+    <text x="130" y="340" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#34d399">iOS • ANDROID • FLUTTER</text>
+    <rect x="85" y="405" width="90" height="6" rx="3" fill="#475569"/>
+  </g>
+  <rect x="84" y="138" width="248" height="36" rx="18" fill="#34d399" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="208" y="161" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#34d399" letter-spacing="1.8">MOBILE PRODUCT ENGINEERING</text>
+  <text x="84" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="50" font-weight="800" fill="#f8fafc">Mobile App Development</text>
+  <text x="84" y="306" font-family="system-ui, -apple-system, sans-serif" font-size="50" font-weight="800" fill="url(#mob-accent)">Companies in Bangladesh</text>
+  <text x="84" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#cbd5e1">Native Swift/Kotlin vs. Flutter &amp; React Native, Store</text>
+  <text x="84" y="398" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#cbd5e1">Account Ownership, Git Governance &amp; Top Dhaka Teams</text>
+  <rect x="84" y="448" width="96" height="5" rx="2.5" fill="url(#mob-accent)"/>
+  <text x="84" y="510" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#94a3b8">riadalashekin.com • 2026 App Engineering Guide</text>
+</svg>

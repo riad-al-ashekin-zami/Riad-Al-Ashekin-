@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="cyc-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#111a2e"/>
+      <stop offset="100%" stop-color="#0b1f30"/>
+    </linearGradient>
+    <linearGradient id="cyc-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#cyc-bg)"/>
+  <!-- Server rack + lock -->
+  <g transform="translate(785, 135)">
+    <rect x="20" y="15" width="280" height="86" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="54" cy="58" r="8" fill="#2dd4bf"/>
+    <rect x="82" y="48" width="150" height="8" rx="4" fill="#334155"/>
+    <rect x="82" y="64" width="105" height="8" rx="4" fill="#1e293b"/>
+    <rect x="20" y="122" width="280" height="86" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="54" cy="165" r="8" fill="#38bdf8"/>
+    <rect x="82" y="155" width="150" height="8" rx="4" fill="#334155"/>
+    <rect x="82" y="171" width="105" height="8" rx="4" fill="#1e293b"/>
+    <rect x="20" y="229" width="280" height="86" rx="14" fill="#0f172a" stroke="#2dd4bf" stroke-width="2.5"/>
+    <circle cx="54" cy="272" r="8" fill="#2dd4bf"/>
+    <text x="170" y="278" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#2dd4bf">TIER III / IV • VAPT • CIRT</text>
+  </g>
+  <rect x="84" y="138" width="270" height="36" rx="18" fill="#2dd4bf" fill-opacity="0.14" stroke="#2dd4bf" stroke-opacity="0.45"/>
+  <text x="219" y="161" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#2dd4bf" letter-spacing="1.8">SOVEREIGN CLOUD &amp; VAPT</text>
+  <text x="84" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#f8fafc">Cybersecurity, Cloud &amp; Data</text>
+  <text x="84" y="304" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="url(#cyc-accent)">Centers in Bangladesh (2026)</text>
+  <text x="84" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#cbd5e1">BDCCL Tier-IV, Felicity Tier III Colocation, BGD e-GOV</text>
+  <text x="84" y="398" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#cbd5e1">CIRT Governance, Penetration Testing &amp; SOC Providers</text>
+  <rect x="84" y="448" width="96" height="5" rx="2.5" fill="url(#cyc-accent)"/>
+  <text x="84" y="510" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#94a3b8">riadalashekin.com • 2026 Infrastructure &amp; Security Guide</text>
+</svg>

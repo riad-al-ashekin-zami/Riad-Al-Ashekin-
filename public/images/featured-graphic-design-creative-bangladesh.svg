@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="gdc-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#18122b"/>
+      <stop offset="55%" stop-color="#281845"/>
+      <stop offset="100%" stop-color="#19162e"/>
+    </linearGradient>
+    <linearGradient id="gdc-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#gdc-bg)"/>
+  <!-- Creative vector bezier & swatches -->
+  <g transform="translate(770, 140)">
+    <rect x="0" y="0" width="340" height="350" rx="24" fill="#140f24" stroke="#f472b6" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M55 245 C95 85, 225 85, 285 215" fill="none" stroke="url(#gdc-accent)" stroke-width="6" stroke-linecap="round"/>
+    <line x1="55" y1="245" x2="115" y2="120" stroke="#94a3b8" stroke-dasharray="5 5" stroke-width="2"/>
+    <line x1="285" y1="215" x2="215" y2="105" stroke="#94a3b8" stroke-dasharray="5 5" stroke-width="2"/>
+    <circle cx="55" cy="245" r="10" fill="#f472b6"/>
+    <circle cx="285" cy="215" r="10" fill="#fb923c"/>
+    <rect x="107" y="112" width="16" height="16" fill="#38bdf8"/>
+    <rect x="207" y="97" width="16" height="16" fill="#38bdf8"/>
+    <!-- Color swatches -->
+    <rect x="48" y="275" width="52" height="36" rx="8" fill="#f472b6"/>
+    <rect x="112" y="275" width="52" height="36" rx="8" fill="#fb923c"/>
+    <rect x="176" y="275" width="52" height="36" rx="8" fill="#a78bfa"/>
+    <rect x="240" y="275" width="52" height="36" rx="8" fill="#38bdf8"/>
+  </g>
+  <rect x="84" y="138" width="248" height="36" rx="18" fill="#f472b6" fill-opacity="0.14" stroke="#f472b6" stroke-opacity="0.45"/>
+  <text x="208" y="161" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#f472b6" letter-spacing="1.8">DESIGN, CGI &amp; PRE-PRESS</text>
+  <text x="84" y="242" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#f8fafc">Graphic Design &amp; Creative</text>
+  <text x="84" y="304" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="url(#gdc-accent)">Production in Bangladesh</text>
+  <text x="84" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#cbd5e1">Brand Systems, Motion/CGI, Packaging Pre-Press &amp;</text>
+  <text x="84" y="398" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="400" fill="#cbd5e1">High-Volume Retail Post-Production Studios</text>
+  <rect x="84" y="448" width="96" height="5" rx="2.5" fill="url(#gdc-accent)"/>
+  <text x="84" y="510" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#94a3b8">riadalashekin.com • 2026 Creative Studio Directory</text>
+</svg>

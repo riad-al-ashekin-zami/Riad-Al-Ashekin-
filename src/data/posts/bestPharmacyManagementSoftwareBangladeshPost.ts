@@ -835,7 +835,7 @@ Yes. Systems built with offline-first architecture (such as PharmaHisab, POSify 
 
 ### **Why is batch tracking essential for pharmacies?**
 
-Different boxes of the same medicine have different batch numbers, manufacturing dates, expiration dates, and wholesale purchase costs. Batch tracking enables First Expiry, First Out (FEFO) dispensing, expired batch returns to suppliers, manufacturer recalls, and audit compliance with the Directorate General of Drug Administration (DGDA).
+Different boxes of the same medicine have different batch numbers, manufacturing dates, expiration dates, and wholesale purchase costs. Batch tracking enables First Expiry, First Out (FEFO) dispensing, expired batch returns to suppliers, manufacturer recalls, and audit compliance with the Directorate General of Drug Administration (DGDA)—see how local manufacturers manage compliance across [pharmaceutical companies in Bangladesh](/pharmaceutical-companies-in-bangladesh/).
 
 ### **What is FEFO in pharmacy inventory?**
 

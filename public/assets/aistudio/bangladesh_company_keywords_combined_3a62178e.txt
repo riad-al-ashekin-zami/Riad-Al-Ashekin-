@@ -1,0 +1,308 @@
+BANGLADESH COMPANY / INDUSTRY KEYWORD DATASET
+Combined keyword batches 1 and 2.
+Original supplied fields are preserved where available. Blank fields mean the source did not provide that value.
+
+BATCH 1 — ORIGINAL UPLOADED DATA
+event management companies in bangladesh	Commercial	1000	29	0.00	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+seo company in bangladesh		390	33	14.43	Reviews, Video, People also ask, Local pack, Related searches	1 month
+seo service provider company in bangladesh dhaka	Commercial	390	13	0.00	Reviews, People also ask, Local pack, Related searches	1 month
+bizcope seo company in bangladesh	Informational	320	32	0.00	AI Overview, Reviews, Video, People also ask, Knowledge panel, Related searches	1 month
+best seo company in bangladesh	Commercial	210	36	0.00	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+local seo company in bangladesh	Commercial	210	34	0.00	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+seo service company in bangladesh	Commercial	210	37	0.00	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+seo service provider company in bangladesh	Commercial	210	31	0.00	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+best seo service company in bangladesh	Commercial	140	31	0.00	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+largest fertilizer factory in bangladesh jamuna fertilizer company limited	Informational	140	14	0.00	AI Overview, Reviews, Video, People also ask, Knowledge panel, Related searches	1 month
+medicine company in bangladesh	Commercial	110	37	1.78	AI Overview, Reviews, Video, Local pack, Related searches	3 weeks
+pharma companies in bangladesh	Commercial	110	24	1.16	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+walton refrigerator company price in bangladesh	Transactional	110	11	0.01	Sitelinks, AI Overview, Reviews, Video, People also ask, Related searches	3 weeks
+best seo and digital marketing company in bangladesh	Commercial	90	30	0.00	Sitelinks, Reviews, Video, People also ask, Local pack, Related searches	1 month
++largest event management companies in bangladesh	Commercial	70		0.00	Reviews, Video, People also ask, Local pack, Related searches	1 month
+best seo service provider company in bangladesh	Commercial	70	23	0.00	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+pharmaceutical companies in bangladesh	Commercial	70	11	1.16	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+seo services provider company in bangladesh	Commercial	70	29	0.00	Sitelinks, Reviews, Video, People also ask, Local pack, Related searches	1 month
+travel agency in bangladesh	Commercial	70	49	2.12	Sitelinks, Reviews, Video, People also ask, Local pack, Related searches	1 month
+digital marketing agency in bangladesh	Commercial	50	30	0.00	Sitelinks, Reviews, Video, People also ask, Local pack, Related searches	1 month
+event management company in bangladesh	Commercial	50	7	0.00	Reviews, Video, People also ask, Local pack, Related searches	1 month
+payment gateway company in bangladesh	Informational, Commercial	50	28	0.00	AI Overview, Video, People also ask, Related searches	1 month
+web development company in bangladesh	Commercial	50	16	0.00	Sitelinks, Reviews, Video, People also ask, Local pack	1 month
+best digital marketing agency in bangladesh	Commercial	40	25	0.00	AI Overview, Reviews, Video, Video carousel, People also ask, Local pack, Related searches	1 month
+best seo agency in bangladesh	Commercial	40	28	0.00	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+freight forwarding companies in bangladesh	Commercial	40	16	5.42	Reviews, Image, Video, People also ask, Local pack, Related searches	1 month
+freight forwarding company in bangladesh	Commercial	40	16	5.42	Sitelinks, Reviews, Video, People also ask, Local pack, Related searches	1 month
+tourist agency in bangladesh	Commercial	40	19	2.26	Reviews, People also ask, Local pack, Related searches	1 month
+travel company in bangladesh	Commercial	40	23	2.26	AI Overview, Reviews, Video, People also ask, Local pack, Related searches	1 month
+web design company in bangladesh	Commercial	40	9	0.00	Reviews, Video, Local pack, Related searches	3 weeks
+hr payroll software company in bangladesh		30		0.00		
+joint stock company in bangladesh		30		0.00		
+marketing agency in bangladesh		30		6.14		
+offshore development company in bangladesh		30		0.00		
+phone company in bangladesh		30		0.00		
+tour agency in bangladesh		30		0.00		
+aci company in bangladesh		20		0.00		
+ad agencies in bangladesh		20		0.00		
+ad agency in bangladesh		20		0.00		
+advertising agency in bangladesh		20		0.00		
+advertising company in bangladesh		20		0.00		
+ai companies in bangladesh		20		0.00		
+air travel agency in bangladesh		20		0.00		
+american companies in bangladesh		20		0.00		
+asset management company in bangladesh		20		0.00		
+audit company in bangladesh		20		0.00		
+automobile company in bangladesh		20		0.00		
+bangladesh travel agency in jackson heights		20		3.43		
+bangladesh travel agency in new york		20		3.55		
+battery company in bangladesh		20		0.00		
+best ceramics company in bangladesh		20		0.00		
+best developer company in bangladesh		20		0.00		
+best domain hosting company in bangladesh		20		0.00		
+best hajj agency in bangladesh		20		0.00		
+best hosting company in bangladesh		20		0.00		
+best interior design company in bangladesh		20		0.00		
+best it company in bangladesh		20		0.00		
+best marketing agency in bangladesh		20		0.00		
+best medicine company in bangladesh		20		0.00		
+best pharmaceutical companies in bangladesh		20		0.00		
+best real estate company in bangladesh		20		0.00		
+best software companies in bangladesh		20		0.00		
+best software company in bangladesh		20		0.00		
+best software development company in bangladesh		20		0.00		
+best solar company in bangladesh		20		0.00		
+best student visa agency in bangladesh		20		0.00		
+best tiles company in bangladesh		20		0.00		
+best travel agency in bangladesh		20		0.00		
+best web design company in bangladesh		20		5.38		
+best web development company in bangladesh		20		5.38		
+best web hosting company in bangladesh		20		0.00		
+best website design company in bangladesh		20		0.00		
+best website development company in bangladesh		20		5.38		
+big companies in bangladesh		20		0.00		
+biggest companies in bangladesh		20		0.00		
+biggest company in bangladesh		20		0.00		
+biscuits company in bangladesh		20		0.00		
+boiler company in bangladesh		20		0.00		
+bpo companies in bangladesh		20		0.00		
+building developer company in bangladesh		20		0.00		
+bus company in bangladesh		20		0.00		
+car insurance companies in bangladesh		20		0.00		
+car insurance company in bangladesh		20		0.00		
+cement company in bangladesh		20		0.00		
+cement company list in bangladesh		20		0.00		
+ceramic company in bangladesh		20		0.00		
+ceramics company in bangladesh		20		0.00		
+chemical company in bangladesh		20		0.00		
+chinese company in bangladesh		20		0.00		
+clothing companies in bangladesh		20		0.00		
+clothing manufacturing companies in bangladesh		20		0.00		
+companies in bangladesh		20		0.00		
+companies involved in bangladesh factory collapse		20		0.00		
+companies that make clothes in bangladesh		20		0.00		
+companies that manufacture in bangladesh		20		0.00		
+company formation in bangladesh		20		0.00		
+company incorporation in bangladesh		20		0.00		
+company law in bangladesh		20		0.00		
+company list in bangladesh		20		0.00		
+company name in bangladesh		20		0.00		
+company registration in bangladesh		20		0.00		
+construction company in bangladesh		20		0.00		
+courier companies in bangladesh		20		0.00		
+courier company in bangladesh		20		0.00		
+credit rating agencies in bangladesh		20		0.00		
+custom software development company in bangladesh		20		0.00		
+destiny company in bangladesh		20		0.00		
+developer company in bangladesh		20		0.00		
+developer company list in bangladesh		20		0.00		
+digital marketing company in bangladesh		20		5.35		
+domain hosting company in bangladesh		20		0.00		
+e commerce companies in bangladesh		20		0.00		
+ecommerce company in bangladesh		20		0.00		
+electrical company in bangladesh		20		0.00		
+electronics company in bangladesh		20		0.00		
+elevator company in bangladesh		20		0.00		
+employment agencies in bangladesh		20		0.00		
+employment agency in bangladesh		20		0.00		
+fda approved pharmaceutical companies in bangladesh		20		0.00		
+fertilizer company in bangladesh		20		0.00		
+finance company in bangladesh		20		0.00		
+financial company in bangladesh		20		0.00		
+fintech companies in bangladesh		20		0.00		
+food & beverage company in bangladesh		20		0.00		
+food and beverage company in bangladesh		20		0.00		
+food company in bangladesh		20		0.00		
+food company list in bangladesh		20		0.00		
+furniture company in bangladesh		20		0.00		
+garment manufacturing companies in bangladesh		20		0.00		
+garments company in bangladesh		20		0.00		
+graphic design company in bangladesh		20		0.00		
+group of companies in bangladesh		20		0.00		
+group of company in bangladesh		20		0.00		
+hajj agency in bangladesh		20		0.00		
+health insurance companies in bangladesh		20		0.00		
+highest paying companies in bangladesh		20		0.00		
+hosting company in bangladesh		20		0.00		
+how to open a company in bangladesh		20		0.00		
+hr company in bangladesh		20		0.00		
+ice cream company in bangladesh		20		0.00		
+igw company in bangladesh		20		0.00		
+image editing company in bangladesh		20		0.00		
+indian companies in bangladesh		20		0.00		
+insurance company in bangladesh		20		0.00		
+insurance company list in bangladesh		20		0.00		
+interior company in bangladesh		20		0.00		
+interior design company in bangladesh		20		0.00		
+international companies in bangladesh		20		0.00		
+it company in bangladesh		20		0.00		
+it solution company in bangladesh		20		0.00		
+japan visa processing agency in bangladesh		20		0.00		
+japanese company in bangladesh		20		0.00		
+job agency in bangladesh		20		0.00		
+jobs in un agencies in bangladesh		20		0.00		
+largest companies in bangladesh		20		0.00		
+law enforcement agencies in bangladesh		20		0.00		
+leasing company in bangladesh		20		0.00		
+life insurance company in bangladesh		20		0.00		
+lift company in bangladesh		20		0.00		
+list of advertising agency in bangladesh		20		0.00		
+list of developer company in bangladesh		20		0.00		
+list of export import company in bangladesh		20		0.00		
+list of insurance companies in bangladesh		20		0.00		
+list of pharma company in bangladesh		20		0.00		
+list of pharmaceutical companies in bangladesh		20		0.00		
+list of private detective agency in bangladesh		20		0.00		
+list of ship breaking companies in bangladesh		20		0.00		
+list of software companies in bangladesh		20		0.00		
+logistics company in bangladesh		20		0.00		
+lp gas company in bangladesh		20		0.00		
+lpg company in bangladesh		20		0.00		
+manpower agency in bangladesh		20		0.00		
+manufacturing companies in bangladesh		20		0.00		
+marketing company in bangladesh		20		0.00		
+medical device companies in bangladesh		20		0.00		
+mnc company in bangladesh		20		0.00		
+mobile apps development company in bangladesh		20		0.00		
+mobile phone company in bangladesh		20		0.00		
+model agency in bangladesh		20		0.00		
+modeling agencies in dhaka bangladesh		20		0.00		
+modeling agency in bangladesh		20		0.00		
+multinational companies in bangladesh		20		0.00		
+multinational companies list in bangladesh		20		0.00		
+multinational company in bangladesh		20		0.00		
+multinational company in bangladesh jobs		20		0.00		
+multinational company job in bangladesh		20		0.00		
+multinational company list in bangladesh		20		0.00		
+number of pharmaceutical companies in bangladesh		20		0.00		
+office interior design company in bangladesh		20		0.00		
+oil and gas companies in bangladesh		20		0.00		
+oil and gas company in bangladesh		20		0.00		
+oil company in bangladesh		20		0.00		
+online company registration in bangladesh		20		0.00		
+outsourcing company in bangladesh		20		0.00		
+packaging company in bangladesh		20		0.00		
+paint companies in bangladesh		20		0.00		
+piling company in bangladesh		20		0.00		
+plastic company in bangladesh		20		0.00		
+power companies in bangladesh		20		0.00		
+power company in bangladesh		20		0.00
+
+BATCH 2 — ADDITIONAL KEYWORDS
+Keyword	Intent	Search Volume	KD	CPC	Data freshness
+pharmaceutical companies in bangladesh	Navigational	1600	26		1 month
+software company in bangladesh	Informational	1300	27		1 month
+travel agency in bangladesh	Commercial	1300	28		1 month
+interior company in bangladesh	Commercial	1000	37		1 month
+interior design company in bangladesh	Commercial	1000	23		1 month
+international companies in bangladesh	Informational	1000	8		1 month
+multinational company in bangladesh	Informational	1000	8		1 month
+real estate company in bangladesh	Informational	1000	17		1 month
+top 10 pharmaceutical companies in bangladesh	Informational	1000	22		1 month
+best travel agency in bangladesh	Commercial	720	46		1 month
+construction company in bangladesh	Informational	720	19		1 month
+digital marketing agency in bangladesh	Informational	720	30		1 month
+top 10 company in bangladesh	Informational	720	19		1 month
+top 10 recruitment agency in bangladesh	Commercial	720	29		1 month
+top 50 pharmaceutical companies in bangladesh	Informational	720	27		1 month
+top marketing agency in bangladesh	Informational	720	32		1 month
+top pharma companies in bangladesh	Informational	720	24		1 month
+top pharmaceutical companies in bangladesh	Informational	720	28		3 weeks
+web design company in bangladesh	Commercial	720	11		1 month
+web development company in bangladesh	Informational	720	18		1 month
+website design company in bangladesh	Commercial	720	20		1 month
+website development company in bangladesh	Commercial	720	30		1 month
+ad agency in bangladesh	Commercial	590	28		1 month
+best digital marketing agencies in bangladesh	Commercial	590	10		1 month
+best digital marketing agency in bangladesh	Commercial	590	19		1 month
+best interior design company in bangladesh	Commercial	590	21		1 month
+best software company in bangladesh	Commercial	590	29		1 month
+company list in bangladesh		590			
+insurance company in bangladesh	Informational	590	44		1 month
+it company in bangladesh		590	23		
+marketing agency in bangladesh	Commercial	590	31		1 month
+top 50 pharmaceutical company in bangladesh 2022		590			
+advertising agency in bangladesh	Commercial	480	23		1 month
+best web design company in bangladesh		480			
+best web development company in bangladesh		480			
+best website development company in bangladesh		480			
+developer company in bangladesh		480			
+mlm company in bangladesh		480			
+top 10 recruiting agency in bangladesh		480			
+top 20 pharmaceutical company in bangladesh 2021		480			
+top 20 pharmaceutical company in bangladesh 2024		480			
+best advertising agency in bangladesh		390			
+best domain hosting company in bangladesh		390			
+best hosting company in bangladesh		390			
+best security guard company in bangladesh		390			
+cctv camera company in bangladesh		390			
+fmcg companies in bangladesh		390			
+top 10 medicine company in bangladesh		390			
+top 100 pharma company in bangladesh		390			
+top 100 pharmaceutical companies in bangladesh		390			
+top 20 pharmaceutical company in bangladesh 2022		390			
+top real estate company in bangladesh		390			
+top software company in bangladesh		390			
+best real estate company in bangladesh		320			
+group of company in bangladesh		320			
+software development company in bangladesh		320			
+top 10 travel agency in bangladesh		320			
+top it company in bangladesh		320			
+cement company in bangladesh		260			
+company name search in bangladesh		260			
+company registration in bangladesh		260			
+elevator company in bangladesh		260			
+lift company in bangladesh		260			
+security company in bangladesh		260			
+seo agency in bangladesh		260			
+top companies in bangladesh		260			
+top ten company in bangladesh		260			
+asset management company in bangladesh		210			
+best it company in bangladesh		210			
+best lift company in bangladesh		210			
+best pharmaceutical company in bangladesh		210			
+best seo service company in bangladesh		210			
+best tiles company in bangladesh		210			
+canadian agency in bangladesh		210			
+event management companies in bangladesh		210			
+furniture company in bangladesh		210			
+group of company list in bangladesh		210			
+hajj agencies in bangladesh		210			
+hajj agency in bangladesh		210			
+largest companies in bangladesh		210			
+pharmaceutical company ranking in bangladesh		210			
+recruiting agency in bangladesh		210			
+seo service company in bangladesh		210			
+shipping company in bangladesh		210			
+steel company in bangladesh		210			
+tiles company in bangladesh		210			
+top 10 security company in bangladesh		210			
+top 50 group of companies in bangladesh		210			
+top ten medicine company in bangladesh		210			
+tour agency in bangladesh		210			
+ceramics company in bangladesh		170			
+company name in bangladesh		170			
+company secretary jobs in bangladesh		170			
+finance company in bangladesh		170			
+food company in bangladesh		170			
+life insurance company in bangladesh		170			
+list of insurance companies in bangladesh		170			
+manufacturing companies in bangladesh		170			
+paint companies in bangladesh		170			
+top 10 group of companies in bangladesh		170

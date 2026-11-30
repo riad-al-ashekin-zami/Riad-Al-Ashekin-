@@ -191,6 +191,186 @@ const BLOG_FEATURED_IMAGE_MAP: Record<string, { image: string; alt: string }> = 
   '/best-accounting-software-in-bangladesh/': {
     image: '/images/featured-accounting-software-bangladesh.svg',
     alt: 'Best Accounting Software in Bangladesh - Mobile Khata Apps, Desktop Ledgers & Cloud Suites'
+  },
+  '/company-registration-in-bangladesh/': {
+    image: '/images/featured-company-registration-bangladesh.svg',
+    alt: 'Company Registration in Bangladesh - RJSC Name Search, Formation Steps & Corporate Law Guide'
+  },
+  '/fmcg-companies-in-bangladesh/': {
+    image: '/images/featured-fmcg-companies-bangladesh.svg',
+    alt: 'FMCG Companies in Bangladesh - Domestic Conglomerates & Multinational Consumer Brands'
+  },
+  '/highest-paying-companies-in-bangladesh/': {
+    image: '/images/featured-highest-paying-companies-bangladesh.svg',
+    alt: 'Highest Paying Companies in Bangladesh - Compensation Tiers & Top Employer Sectors'
+  },
+  '/bizcope-seo-company-in-bangladesh/': {
+    image: '/images/featured-bizcope-seo-company-bangladesh.svg',
+    alt: 'Bizcope SEO Company in Bangladesh - Verified Background & Agency Evaluation'
+  },
+  '/local-seo-company-in-bangladesh/': {
+    image: '/images/featured-local-seo-company-bangladesh.svg',
+    alt: 'Local SEO Company in Bangladesh - Google Maps 3-Pack, GBP Verification & Agency Guide'
+  },
+  '/event-management-companies-in-bangladesh/': {
+    image: '/images/featured-event-management-companies-bangladesh.svg',
+    alt: 'Event Management Companies in Bangladesh - Corporate Conferences, Exhibitions & BTL Activations'
+  },
+  '/freight-forwarding-and-shipping-companies-bangladesh/': {
+    image: '/images/featured-freight-forwarding-shipping-bangladesh.svg',
+    alt: 'Freight Forwarding and Shipping Companies in Bangladesh - Chattogram Port & Dhaka Air Cargo'
+  },
+  '/best-travel-agencies-in-bangladesh/': {
+    image: '/images/featured-best-travel-agencies-bangladesh.svg',
+    alt: 'Best Travel Agencies in Bangladesh - OTAs, Air Ticketing & ATAB TOAB Verification'
+  },
+  '/hajj-agencies-in-bangladesh/': {
+    image: '/images/featured-hajj-agencies-bangladesh.svg',
+    alt: 'Hajj Agencies in Bangladesh - Official MORA hajj.gov.bd & HAAB HL Number Verification'
+  },
+  '/pharmaceutical-companies-in-bangladesh/': {
+    image: '/images/featured-pharmaceutical-companies-bangladesh.svg',
+    alt: 'Pharmaceutical Companies in Bangladesh - Top 10 IQVIA Leaders & DGDA BAPI Sector Overview'
+  },
+  '/fda-approved-pharmaceutical-companies-in-bangladesh/': {
+    image: '/images/featured-fda-approved-pharmaceutical-companies-bangladesh.svg',
+    alt: 'FDA-Approved Pharmaceutical Companies in Bangladesh - EIR Inspection & ANDA Verification'
+  },
+  '/best-interior-design-companies-in-bangladesh/': {
+    image: '/images/featured-best-interior-design-companies-bangladesh.svg',
+    alt: 'Best Interior Design Companies in Bangladesh - Corporate Office & Residential Turnkey Guide'
+  },
+  '/real-estate-companies-in-bangladesh/': {
+    image: '/images/featured-real-estate-companies-bangladesh.svg',
+    alt: 'Real Estate Companies in Bangladesh - REHAB Developers & RAJUK ECPS DAP Compliance Guide'
+  },
+  '/top-recruitment-agencies-in-bangladesh/': {
+    image: '/images/featured-top-recruitment-agencies-bangladesh.svg',
+    alt: 'Top Recruitment Agencies in Bangladesh - Corporate Search vs BMET BAIRA Manpower Guide'
+  },
+  '/largest-companies-in-bangladesh/': {
+    image: '/images/featured-largest-companies-bangladesh.svg',
+    alt: 'Largest Companies in Bangladesh - DSE Market Cap Leaders vs Private Industrial Conglomerates'
+  },
+  '/garments-and-textile-companies-in-bangladesh/': {
+    image: '/images/featured-garments-textile-companies-bangladesh.svg',
+    alt: 'Garments, RMG and Textile Companies in Bangladesh - BGMEA Exporters, BTMA Mills & RSC Compliance'
+  },
+  '/garments-buying-houses-in-bangladesh/': {
+    image: '/images/featured-garments-buying-houses-bangladesh.svg',
+    alt: 'Garments Buying Houses in Bangladesh - BGBA & Department of Textiles Compliance Guide'
+  },
+  '/oil-gas-and-petroleum-companies-in-bangladesh/': {
+    image: '/images/featured-oil-gas-petroleum-companies-bangladesh.svg',
+    alt: 'Oil, Gas and Petroleum Companies in Bangladesh - Petrobangla, BPC & LPG Operators'
+  },
+  '/energy-and-power-companies-in-bangladesh/': {
+    image: '/images/featured-energy-power-companies-bangladesh.svg',
+    alt: 'Energy and Power Companies in Bangladesh - BPDB Grid, IPPs & SREDA Solar Directory'
+  },
+  '/jamuna-fertilizer-company-limited/': {
+    image: '/images/featured-jamuna-fertilizer-company-limited.svg',
+    alt: 'Jamuna Fertilizer Company Limited (JFCL) - Tarakandi Plant & BCIC Peer Directory'
+  },
+  '/construction-and-engineering-companies-in-bangladesh/': {
+    image: '/images/featured-construction-engineering-companies-bangladesh.svg',
+    alt: 'Construction and Engineering Companies in Bangladesh - Heavy Civil EPC & Piling Leaders'
+  },
+  '/cement-steel-and-paint-companies-in-bangladesh/': {
+    image: '/images/featured-cement-steel-paint-companies-bangladesh.svg',
+    alt: 'Cement, Steel and Paint Companies in Bangladesh - Industrial Material Leaders & QA Specs'
+  },
+  '/telecom-and-internet-infrastructure-companies-in-bangladesh/': {
+    image: '/images/featured-telecom-internet-infrastructure-bangladesh.svg',
+    alt: 'Telecom and Internet Infrastructure Companies in Bangladesh - MNOs, BSCPLC, NTTNs & Towercos'
+  },
+  '/electronics-and-home-appliance-companies-in-bangladesh/': {
+    image: '/images/featured-electronics-home-appliance-companies-bangladesh.svg',
+    alt: 'Electronics and Home Appliance Companies in Bangladesh - Walton Prices, Batteries, Cables & Lifts'
+  },
+  '/call-center-and-bpo-companies-in-bangladesh/': {
+    image: '/images/featured-call-center-bpo-companies-bangladesh.svg',
+    alt: 'Call Center and BPO Companies in Bangladesh - BACCO Voice CX, HIPAA & Image Outsourcing'
+  },
+  '/food-beverage-biscuit-and-ice-cream-companies-in-bangladesh/': {
+    image: '/images/featured-food-beverage-biscuit-ice-cream-bangladesh.svg',
+    alt: 'Food, Beverage, Biscuit and Ice Cream Companies in Bangladesh - Manufacturers vs Consumer Brands'
+  },
+  '/plastic-packaging-and-chemical-companies-in-bangladesh/': {
+    image: '/images/featured-plastic-packaging-chemical-bangladesh.svg',
+    alt: 'Plastic, Packaging and Chemical Companies in Bangladesh - RFL, Bengal, GHCL & Industrial Converters'
+  },
+  '/medical-device-and-hospital-equipment-companies-in-bangladesh/': {
+    image: '/images/featured-medical-device-hospital-equipment-bangladesh.svg',
+    alt: 'Medical Device and Hospital Equipment Companies in Bangladesh - DGDA Class A-D & OEM Importers'
+  },
+  '/ceramic-and-tiles-companies-in-bangladesh/': {
+    image: '/images/featured-ceramic-tiles-companies-bangladesh.svg',
+    alt: 'Ceramic and Tiles Companies in Bangladesh - RAK, Akij, DBL & Architectural Tile Specs'
+  },
+  '/furniture-companies-in-bangladesh/': {
+    image: '/images/featured-furniture-companies-bangladesh.svg',
+    alt: 'Furniture Companies in Bangladesh - Hatil, Otobi, Akhtar & Corporate Fit-Out Guide'
+  },
+  '/courier-and-parcel-delivery-companies-in-bangladesh/': {
+    image: '/images/featured-courier-parcel-delivery-bangladesh.svg',
+    alt: 'Courier and Parcel Delivery Companies in Bangladesh - Steadfast, Pathao, RedX & Sundarban Rates'
+  },
+  '/automobile-motorcycle-and-ev-assembly-companies-in-bangladesh/': {
+    image: '/images/featured-automobile-motorcycle-ev-bangladesh.svg',
+    alt: 'Automobile, Motorcycle and EV Assembly Companies in Bangladesh - CKD Plants & EV Roadmap'
+  },
+  '/shipbreaking-and-shipbuilding-companies-in-bangladesh/': {
+    image: '/images/featured-shipbreaking-shipbuilding-bangladesh.svg',
+    alt: 'Shipbreaking and Shipbuilding Companies in Bangladesh - Export Yards & IMO HKC Green Compliance'
+  },
+  '/leather-footwear-and-tannery-companies-in-bangladesh/': {
+    image: '/images/featured-leather-footwear-tannery-bangladesh.svg',
+    alt: 'Leather, Footwear and Tannery Companies in Bangladesh - Apex, Bata, LFMEAB & Savar CETP'
+  },
+  '/paper-tissue-and-pulp-companies-in-bangladesh/': {
+    image: '/images/featured-paper-tissue-pulp-bangladesh.svg',
+    alt: 'Paper, Tissue and Pulp Companies in Bangladesh - Bashundhara Paper, Meghna, Sonali & Hakkani'
+  },
+  '/ai-and-data-companies-in-bangladesh/': {
+    image: '/images/featured-ai-data-companies-bangladesh.svg',
+    alt: 'AI and Data Companies in Bangladesh - Bangla NLP, Computer Vision & Data Engineering'
+  },
+  '/mobile-app-development-companies-in-bangladesh/': {
+    image: '/images/featured-mobile-app-development-bangladesh.svg',
+    alt: 'Mobile App Development Companies in Bangladesh - iOS, Android, Flutter & React Native'
+  },
+  '/graphic-design-and-creative-production-companies-in-bangladesh/': {
+    image: '/images/featured-graphic-design-creative-bangladesh.svg',
+    alt: 'Graphic Design and Creative Production Companies in Bangladesh - Branding, CGI & Pre-Press'
+  },
+  '/security-guard-and-facility-management-companies-in-bangladesh/': {
+    image: '/images/featured-security-guard-facility-bangladesh.svg',
+    alt: 'Security Guard and Facility Management Companies in Bangladesh - BPSSPA & IFM Guide'
+  },
+  '/cctv-camera-and-surveillance-companies-in-bangladesh/': {
+    image: '/images/featured-cctv-camera-surveillance-bangladesh.svg',
+    alt: 'CCTV Camera and Surveillance Companies in Bangladesh - Authorized Distributors & IP Integrators'
+  },
+  '/student-visa-and-education-consultancy-agencies-in-bangladesh/': {
+    image: '/images/featured-student-visa-consultancy-bangladesh.svg',
+    alt: 'Student Visa and Education Consultancy Agencies in Bangladesh - British Council, IDP & VFS Global'
+  },
+  '/intercity-bus-and-transport-companies-in-bangladesh/': {
+    image: '/images/featured-intercity-bus-transport-bangladesh.svg',
+    alt: 'Intercity Bus and Transport Companies in Bangladesh - Fleet Operators & Ticketing Platforms'
+  },
+  '/cybersecurity-cloud-and-data-center-companies-in-bangladesh/': {
+    image: '/images/featured-cybersecurity-cloud-datacenter-bangladesh.svg',
+    alt: 'Cybersecurity, Cloud and Data Center Companies in Bangladesh - BDCCL, Felicity IDC & VAPT'
+  },
+  '/audit-accounting-and-chartered-advisory-firms-in-bangladesh/': {
+    image: '/images/featured-audit-accounting-chartered-bangladesh.svg',
+    alt: 'Audit, Accounting and Chartered Advisory Firms in Bangladesh - ICAB, FRC & DVC Guide'
+  },
+  '/cold-chain-logistics-and-warehouse-companies-in-bangladesh/': {
+    image: '/images/featured-cold-chain-logistics-warehouse-bangladesh.svg',
+    alt: 'Cold-Chain, Logistics and Warehouse Companies in Bangladesh - BICDA ICDs & Reefer 3PL'
   }
 };
 
