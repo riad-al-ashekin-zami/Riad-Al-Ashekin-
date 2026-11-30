@@ -12,6 +12,7 @@ export interface PageSection {
   title: string;
   content: string;
   bullets?: string[];
+  closingText?: string;
 }
 
 export interface PageFaq {

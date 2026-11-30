@@ -307,6 +307,12 @@ export function StandardPageLayout({ page, onNavigate }: Props) {
                         })}
                       </div>
                     )}
+
+                    {section.closingText && (
+                      <p className="text-sm sm:text-base text-brand-700 leading-relaxed pt-1">
+                        {section.closingText}
+                      </p>
+                    )}
                   </section>
                 ))}
               </div>

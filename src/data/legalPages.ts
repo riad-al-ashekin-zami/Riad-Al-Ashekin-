@@ -224,5 +224,70 @@ export const legalPages: PageData[] = [
       }
     ],
     relatedSlugs: ['/privacy-policy/', '/character-counter/']
+  },
+  {
+    slug: '/privacy-policy-advanced-ad-blocker',
+    canonicalUrl: 'https://riadalashekin.com/privacy-policy-advanced-ad-blocker',
+    title: 'Privacy Policy – Advanced Ad Blocker',
+    metaDescription: 'In short: Advanced Ad Blocker does not collect, sell or share any personal data. Everything it saves stays in your own browser.',
+    badge: 'Extension Privacy Policy',
+    category: 'legal',
+    headline: 'Privacy Policy – Advanced Ad Blocker',
+    subtitle: 'Last updated: November 30, 2026',
+    readingTime: '3 min read',
+    lastUpdated: 'November 30, 2026',
+    intro: 'In short: Advanced Ad Blocker does not collect, sell or share any personal data. Everything it saves stays in your own browser.',
+    sections: [
+      {
+        title: 'About this extension',
+        content: 'Advanced Ad Blocker is a Chrome extension that blocks ads, trackers and pop-ups. It is built to protect your privacy, so it does not collect any data about you.'
+      },
+      {
+        title: 'Information we collect',
+        content: 'We do not collect any personal information, browsing history or usage data. We do not run any servers for this extension, so there is nowhere for your data to be sent.'
+      },
+      {
+        title: 'Information stored on your device',
+        content: "The extension saves only the following, in your browser's local storage on your own computer:",
+        bullets: [
+          'Your settings (which filters are on, sites where blocking is paused, and any custom filters you add).',
+          'A count of how many ads and trackers were blocked, shown on the toolbar icon.'
+        ],
+        closingText: "You can delete this data at any time from the extension's settings, or by removing the extension from Chrome."
+      },
+      {
+        title: 'Website access',
+        content: 'To block ads and hide ad boxes, the extension needs access to the websites you visit. Pages are processed only inside your browser to remove ads. Page content and the addresses you visit are never recorded, stored or sent anywhere.'
+      },
+      {
+        title: 'Network requests',
+        content: "Blocking happens locally using Chrome's built-in blocking engine. The extension does not send any requests to us or to any third party."
+      },
+      {
+        title: 'Analytics, advertising and tracking',
+        content: 'The extension contains no analytics, advertising or tracking code, and no remote code.'
+      },
+      {
+        title: 'Sharing and selling data',
+        content: 'We do not sell, transfer or share user data with anyone. We do not use data for any purpose unrelated to blocking ads, and we do not use it to determine creditworthiness or for lending.'
+      },
+      {
+        title: 'Links',
+        content: 'The extension contains links to riadalashekin.com. Opening them is optional. That website has its own privacy policy.'
+      },
+      {
+        title: 'Children',
+        content: 'The extension is not directed at children under 13 and does not knowingly collect information from anyone.'
+      },
+      {
+        title: 'Changes to this policy',
+        content: 'If this policy changes, the updated version will be posted on this page with a new date.'
+      },
+      {
+        title: 'Contact',
+        content: 'Riad Al Ashekin · https://riadalashekin.com/'
+      }
+    ],
+    relatedSlugs: ['/privacy-policy/', '/terms-of-service/']
   }
 ];

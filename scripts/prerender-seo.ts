@@ -68,7 +68,7 @@ const HOMEPAGE_SHELL = `<div class="min-h-screen bg-brand-50 text-brand-950 flex
 const homepageHtml = baseTemplate.replace('<div id="root"></div>', `<div id="root">${HOMEPAGE_SHELL}</div>`);
 fs.writeFileSync(templatePath, homepageHtml, 'utf8');
 
-function getSubpageShell(title: string, description: string, relatedSlugs?: string[]): string {
+function getSubpageShell(title: string, description: string, relatedSlugs?: string[], page?: PageData): string {
   const relatedLinks = (relatedSlugs || [])
     .map(rs => {
       const p = getPageBySlug(rs);
@@ -83,7 +83,24 @@ function getSubpageShell(title: string, description: string, relatedSlugs?: stri
     ? `<section class="mt-10 space-y-4"><h2 class="text-xl font-bold text-brand-950">Related tools and resources</h2><ul class="grid grid-cols-1 sm:grid-cols-3 gap-4 list-none p-0 m-0">${relatedLinks}</ul></section>`
     : '';
 
-  return `<div class="min-h-screen bg-brand-50 text-brand-950 flex flex-col font-sans">${PRERENDER_HEADER}<main class="flex-1 pt-28 pb-16"><div class="max-w-4xl mx-auto px-4 sm:px-6"><h1 class="text-3xl sm:text-4xl font-extrabold text-brand-950 tracking-tight mb-4">${escapeHtml(title)}</h1><p class="text-base sm:text-lg text-brand-700 leading-relaxed">${escapeHtml(description)}</p>${relatedSection}</div></main></div>`;
+  const h1Text = page?.headline || title;
+  const subText = page?.subtitle || description;
+  const introHtml = page?.intro
+    ? `<section class="mt-6 p-6 bg-white rounded-2xl border border-brand-200/90 shadow-sm"><p class="text-base text-brand-800 leading-relaxed">${escapeHtml(page.intro)}</p></section>`
+    : '';
+  const sectionsHtml = (page?.sections || []).length > 0
+    ? `<div class="mt-8 space-y-6">${(page?.sections || []).map(sec => {
+        const bulletsHtml = sec.bullets && sec.bullets.length > 0
+          ? `<ul class="mt-3 space-y-2 list-disc pl-5 text-sm text-brand-700">${sec.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+          : '';
+        const closingHtml = sec.closingText
+          ? `<p class="mt-3 text-sm sm:text-base text-brand-700 leading-relaxed">${escapeHtml(sec.closingText)}</p>`
+          : '';
+        return `<section class="p-6 sm:p-8 bg-white rounded-2xl border border-brand-200/80 shadow-2xs space-y-3"><h2 class="text-xl font-bold text-brand-950">${escapeHtml(sec.title)}</h2><p class="text-sm sm:text-base text-brand-700 leading-relaxed">${escapeHtml(sec.content)}</p>${bulletsHtml}${closingHtml}</section>`;
+      }).join('')}</div>`
+    : '';
+
+  return `<div class="min-h-screen bg-brand-50 text-brand-950 flex flex-col font-sans">${PRERENDER_HEADER}<main class="flex-1 pt-28 pb-16"><div class="max-w-4xl mx-auto px-4 sm:px-6"><h1 class="text-3xl sm:text-4xl font-extrabold text-brand-950 tracking-tight mb-4">${escapeHtml(h1Text)}</h1><p class="text-base sm:text-lg text-brand-700 leading-relaxed">${escapeHtml(subText)}</p>${introHtml}${sectionsHtml}${relatedSection}</div></main></div>`;
 }
 
 function getMarkdownBlogShell(page: PageData): string {
@@ -322,7 +339,7 @@ function generateHtmlForPage(slug: string, title: string, description: string, c
       );
     }
   } else {
-    html = html.replace('<div id="root"></div>', `<div id="root">${getSubpageShell(title, description, relatedSlugs)}</div>`);
+    html = html.replace('<div id="root"></div>', `<div id="root">${getSubpageShell(title, description, relatedSlugs, page)}</div>`);
   }
 
   // Replace <title>
